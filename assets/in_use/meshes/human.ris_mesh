@@ -1,1 +1,20 @@
-{"p_vertices":{"addr":0,"len":104436},"p_normals":{"addr":104436,"len":104436},"p_uvs":{"addr":208872,"len":69624},"p_indices":{"addr":278496,"len":20502},"index_type":0,"data":"models/humane_rigging_chapter_05-human-000-000.ris_mesh_data"}
+{
+    "p_vertices": {
+        "addr": 0,
+        "len": 104436
+    },
+    "p_normals": {
+        "addr": 104436,
+        "len": 104436
+    },
+    "p_uvs": {
+        "addr": 208872,
+        "len": 69624
+    },
+    "p_indices": {
+        "addr": 278496,
+        "len": 20502
+    },
+    "index_type": 0,
+    "data": "models/humane_rigging_chapter_05-human-000-000.ris_mesh_data"
+}

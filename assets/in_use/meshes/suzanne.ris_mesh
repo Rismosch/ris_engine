@@ -1,1 +1,20 @@
-{"p_vertices":{"addr":0,"len":23592},"p_normals":{"addr":23592,"len":23592},"p_uvs":{"addr":47184,"len":15728},"p_indices":{"addr":62912,"len":5808},"index_type":0,"data":"models/Suzanne-Suzanne.ris_mesh_data"}
+{
+    "p_vertices": {
+        "addr": 0,
+        "len": 23592
+    },
+    "p_normals": {
+        "addr": 23592,
+        "len": 23592
+    },
+    "p_uvs": {
+        "addr": 47184,
+        "len": 15728
+    },
+    "p_indices": {
+        "addr": 62912,
+        "len": 5808
+    },
+    "index_type": 0,
+    "data": "models/Suzanne-Suzanne.ris_mesh_data"
+}
