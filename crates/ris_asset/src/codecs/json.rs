@@ -23,7 +23,7 @@ pub const ESCAPE: char = '\\';
 pub const QUOTATION_MARK: char = '"';
 pub const BYTE_ORDER_MARK: char = '\u{FEFF}';
 
-pub const INDENT : &str = "    ";
+pub const INDENT: &str = "    ";
 pub fn indent_by(level: usize) -> String {
     let mut result = "".to_string();
     for _ in 0..level {
@@ -391,11 +391,7 @@ fn serialize_value(value: &JsonValue, indent: bool, level: usize) -> String {
                 serialized_values.push(serialized_value);
             }
 
-            let (
-                separator,
-                begin_array,
-                end_array,
-            ) = if indent  {
+            let (separator, begin_array, end_array) = if indent {
                 (
                     format!("{}\n{}", VALUE_SEPARATOR, indent_by(level + 1)),
                     format!("{}\n{}", BEGIN_ARRAY, indent_by(level + 1)),
@@ -411,19 +407,13 @@ fn serialize_value(value: &JsonValue, indent: bool, level: usize) -> String {
 
             let serialized_array = serialized_values.join(&separator);
 
-            format!(
-                "{}{}{}",
-                begin_array,
-                serialized_array,
-                end_array,
-            )
+            format!("{}{}{}", begin_array, serialized_array, end_array,)
         }
         JsonValue::Number(number) => number.inner.clone(),
         JsonValue::String(string) => {
             let mut serialized_string = string.clone();
 
-            let escape =
-                |x: &mut String, c: char| *x = x.replace(c, &format!("{}{}", ESCAPE, c));
+            let escape = |x: &mut String, c: char| *x = x.replace(c, &format!("{}{}", ESCAPE, c));
 
             escape(&mut serialized_string, QUOTATION_MARK);
             escape(&mut serialized_string, ESCAPE);
@@ -438,7 +428,6 @@ fn serialize_value(value: &JsonValue, indent: bool, level: usize) -> String {
     };
 
     serialized
-
 }
 
 fn serialize_object(object: &JsonObject, indent: bool, level: usize) -> String {
@@ -448,11 +437,7 @@ fn serialize_object(object: &JsonObject, indent: bool, level: usize) -> String {
         serialized_members.push(serialized_member);
     }
 
-    let (
-        separator,
-        begin_object,
-        end_object,
-    ) = if indent  {
+    let (separator, begin_object, end_object) = if indent {
         (
             format!("{}\n{}", VALUE_SEPARATOR, indent_by(level + 1)),
             format!("{}\n{}", BEGIN_OBJECT, indent_by(level + 1)),
@@ -472,21 +457,12 @@ fn serialize_object(object: &JsonObject, indent: bool, level: usize) -> String {
 }
 
 fn serialize_member(member: &JsonMember, indent: bool, level: usize) -> String {
-    let space = if indent {
-        " "
-    } else {
-        ""
-    };
+    let space = if indent { " " } else { "" };
 
     let serialized_value = serialize_value(&member.value, indent, level);
     format!(
         "{}{}{}{}{}{}",
-        QUOTATION_MARK,
-        member.name,
-        QUOTATION_MARK,
-        NAME_SEPARATOR,
-        space,
-        serialized_value,
+        QUOTATION_MARK, member.name, QUOTATION_MARK, NAME_SEPARATOR, space, serialized_value,
     )
 }
 

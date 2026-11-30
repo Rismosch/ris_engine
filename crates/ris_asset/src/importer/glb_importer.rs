@@ -197,7 +197,7 @@ pub fn import(source: impl AsRef<Path>, target_dir: impl AsRef<Path>) -> RisResu
 
             // correct coordinate system
             let mut mesh_prototype = MeshPrototype::try_from(cpu_mesh)?;
-            let rotation = Quat::angle_axis(0.5 * PI, Vec3::right());
+            let rotation = Quat::angle_axis(0.5 * PI, Vec3::RIGHT);
             for vertex in mesh_prototype.vertices.iter_mut() {
                 *vertex = rotation.rotate(*vertex);
             }

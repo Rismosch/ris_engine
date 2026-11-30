@@ -43,10 +43,10 @@ impl Camera {
         //
         //  a single rotation is sufficiant to translate one to the other
 
-        let default_rotation = Quat::from((0.5 * PI, Vec3::right()));
+        let default_rotation = Quat::from((0.5 * PI, Vec3::RIGHT));
         let camera_rotation = self.rotation.conjugate();
         let rotation = default_rotation * camera_rotation;
-        let translation = -1.0 * self.position;
+        let translation = -self.position;
 
         let translation_mat = affine::from_translation(translation);
         let rotation_mat = Mat4::from(affine::from_rotation(rotation));
@@ -62,10 +62,8 @@ impl Camera {
         let mut mat = Mat4::init(0.0);
         mat.0.0 = e / self.aspect_ratio;
         mat.1.1 = e;
-        //mat.2 .2 = f / (f - n);
         mat.2.2 = -n / (f - n);
         mat.2.3 = 1.0;
-        //mat.3 .2 = -(f * n) / (f - n);
         mat.3.2 = f * n / (f - n);
 
         mat

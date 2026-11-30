@@ -17,9 +17,7 @@ pub type AngleAxis = (f32, Vec3);
 //
 
 impl Quat {
-    pub fn identity() -> Self {
-        Self(0., 0., 0., 1.)
-    }
+    pub const IDENTITY: Self = Self(0., 0., 0., 1.);
 
     pub fn angle_axis(angle: f32, axis: Vec3) -> Self {
         let n = axis.normalize();
@@ -38,7 +36,7 @@ impl Quat {
 
 impl Default for Quat {
     fn default() -> Self {
-        Self::identity()
+        Self::IDENTITY
     }
 }
 
@@ -133,36 +131,36 @@ impl Quat {
         self.3
     }
 
-    pub fn set_x(&mut self, x: f32) {
-        self.0 = x;
+    pub fn x_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: f32) {
-        self.1 = y;
+    pub fn y_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_z(&mut self, z: f32) {
-        self.2 = z;
+    pub fn z_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_w(&mut self, w: f32) {
-        self.3 = w;
+    pub fn w_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 
-    pub fn set_i(&mut self, i: f32) {
-        self.0 = i;
+    pub fn i_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_j(&mut self, j: f32) {
-        self.1 = j;
+    pub fn j_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_k(&mut self, k: f32) {
-        self.2 = k;
+    pub fn k_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_re(&mut self, re: f32) {
-        self.3 = re;
+    pub fn re_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 }
 

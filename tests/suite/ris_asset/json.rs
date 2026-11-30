@@ -161,8 +161,7 @@ fn should_serialize_example_5() {
 fn should_serialize_example_1_indented() {
     let example = example_1_value();
     let json = example.serialize(true);
-    let expected =
-"{
+    let expected = "{
     \"Image\": {
         \"Width\": 800,
         \"Height\": 600,
@@ -188,8 +187,7 @@ fn should_serialize_example_1_indented() {
 fn should_serialize_example_2_indented() {
     let example = example_2_value();
     let json = example.serialize(true);
-    let expected =
-"[
+    let expected = "[
     {
         \"precision\": \"zip\",
         \"Latitude\": 37.7668,

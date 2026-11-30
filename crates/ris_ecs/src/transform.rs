@@ -34,9 +34,9 @@ impl Default for Transform {
         Self {
             name: ris_debug::sid!("object"),
             is_active: false,
-            position: Vec3::init(0.0),
-            orientation: Quat::identity(),
-            scale: Vec3::init(1.0),
+            position: Vec3::ZERO,
+            orientation: Quat::IDENTITY,
+            scale: Vec3::ONE,
             parent: None,
             children: Vec::new(),
         }

@@ -1,5 +1,3 @@
-use std::sync::Arc;
-
 use ris_ecs::ecs::Ecs;
 use ris_ecs::ecs::Object;
 use ris_math::quaternion::Quat;
@@ -76,7 +74,7 @@ fn should_get_and_set_orientation() {
     let mut ecs = Ecs::new(5);
     let o = Object(0);
 
-    let expected1 = Quat::identity();
+    let expected1 = Quat::IDENTITY;
     let expected2 = Quat::from((42.0, Vec3(1.0, 2.0, 3.0)));
     let actual1 = ecs.orientation(o);
     *ecs.orientation_mut(o) = expected2;

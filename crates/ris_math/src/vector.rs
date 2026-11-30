@@ -30,17 +30,12 @@ pub struct Bvec4(pub bool, pub bool, pub bool, pub bool);
 //
 
 impl Vec2 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
 }
 
 impl From<[f32; 2]> for Vec2 {
@@ -56,41 +51,18 @@ impl From<Vec2> for [f32; 2] {
 }
 
 impl Vec3 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
-
-    pub fn right() -> Vec3 {
-        Vec3(1., 0., 0.)
-    }
-
-    pub fn left() -> Vec3 {
-        Vec3(-1., 0., 0.)
-    }
-
-    pub fn forward() -> Vec3 {
-        Vec3(0., 1., 0.)
-    }
-
-    pub fn backward() -> Vec3 {
-        Vec3(0., -1., 0.)
-    }
-
-    pub fn up() -> Vec3 {
-        Vec3(0., 0., 1.)
-    }
-
-    pub fn down() -> Vec3 {
-        Vec3(0., 0., -1.)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
+    pub const RIGHT: Self = Self(1., 0., 0.);
+    pub const LEFT: Self = Self(-1., 0., 0.);
+    pub const FORWARD: Self = Self(0., 1., 0.);
+    pub const BACKWARD: Self = Self(0., -1., 0.);
+    pub const UP: Self = Self(0., 0., 1.);
+    pub const DOWN: Self = Self(0., 0., -1.);
 }
 
 impl From<[f32; 3]> for Vec3 {
@@ -106,17 +78,12 @@ impl From<Vec3> for [f32; 3] {
 }
 
 impl Vec4 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value, value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
 }
 
 impl From<Mat2> for Vec4 {
