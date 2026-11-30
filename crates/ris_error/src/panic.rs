@@ -34,26 +34,18 @@ macro_rules! panic_assert {
         $crate::panic_assert!($value, "");
     }};
     ($value:expr, $($arg:tt)*) => {{
-        #[cfg(not(debug_assertions))]
-        {
-            let _ = $value;
-        }
-
-        #[cfg(debug_assertions)]
-        {
-            if !$value {
-                let message = format!($($arg)*);
-                if message.len() == 0 {
-                    $crate::panic!(
-                        "assertion failed: `{}` was false",
-                        stringify!($value),
-                    );
-                } else {
-                    $crate::panic!(
-                        "assertion failed: {}",
-                        message,
-                    );
-                }
+        if cfg!(debug_assertions) && !$value {
+            let message = format!($($arg)*);
+            if message.len() == 0 {
+                $crate::panic!(
+                    "assertion failed: `{}` was false",
+                    stringify!($value),
+                );
+            } else {
+                $crate::panic!(
+                    "assertion failed: {}",
+                    message,
+                );
             }
         }
     }};
