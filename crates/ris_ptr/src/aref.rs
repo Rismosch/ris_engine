@@ -7,14 +7,18 @@ use std::sync::{Arc, atomic::AtomicIsize, atomic::Ordering};
 #[cfg(feature = "validation_enabled")]
 const TRACING: bool = false;
 
-/// Thread safe `RefCell`. Panics when Rusts ownership rules are violated at runtime.
+/// Thread safe `RefCell`. Panics when Rusts ownership rules are violated at
+/// runtime.
 ///
-/// Assertions are removed in release builds, thus making it act like an `UnsafeCell`.
+/// Assertions are removed in release builds, thus making it act like an
+/// `UnsafeCell`.
 ///
-/// This is very useful, to share data between threads, without expensive locking mechanisms.
+/// This is very useful, to share data between threads, without expensive 
+/// locking mechanisms.
 pub struct ArefCell<T: ?Sized> {
-    /// positive values represent active immutable references, negative values represent active
-    /// mutable references. isize::MAX represents a dropped cell.
+    /// positive values represent active immutable references, negative values 
+    /// represent active mutable references. isize::MAX represents a dropped 
+    /// cell.
     #[cfg(feature = "validation_enabled")]
     refs: Arc<AtomicIsize>,
     value: UnsafeCell<T>,
@@ -54,7 +58,10 @@ impl<T> ArefCell<T> {
 
             if TRACING {
                 let backtrace = ris_error::get_backtrace!();
-                ris_log::trace!("BORROW prev_refs: {} backtrace: {}", prev_refs, backtrace);
+                ris_log::trace!(
+                    "BORROW prev_refs: {} backtrace: {}",
+                    prev_refs, backtrace,
+                );
             }
 
             ris_error::panic_assert!(

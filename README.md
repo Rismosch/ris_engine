@@ -170,3 +170,13 @@ cargo run -- cli pipeline all
 ## Benchmarks
 
 Benchmarks are maintaned in a seperate repository. For more info see https://github.com/Rismosch/ris_engine_benchmarks
+
+## Bibliography
+
+To build the bibliography, you require python. The script requires `bibtexparser` [link](https://pypi.org/project/bibtexparser/). Create a virtual environment, install the package, and run the script:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install bibtexparser
+.venv/bin/python3 bib_to_md.py 
+```
