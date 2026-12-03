@@ -4,7 +4,7 @@ use ris_util::assert_quat_feq;
 
 #[test]
 fn should_assert_quat_eq() {
-    let q1 = Quat::identity();
+    let q1 = Quat::IDENTITY;
     let q2 = Quat(1.0, 2.0, 3.0, 4.0).normalize();
     let q2_ = Quat::from(Vec4::from(q2) * -1.0);
     let q3 = Quat(5.0, 0.0, -7.0, 0.0).normalize();

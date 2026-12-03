@@ -54,8 +54,8 @@ fn should_convert_angleaxis_to_quaternion_at_angle_2pi() {
 
 #[test]
 fn should_rotate_around_up() {
-    let rotation = Quat::from((0.25 * PI, Vec3::up()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::UP));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() < 0.);
     assert!(result.y() > 0.);
     assert!(result.z() == 0.);
@@ -63,8 +63,8 @@ fn should_rotate_around_up() {
 
 #[test]
 fn should_rotate_around_down() {
-    let rotation = Quat::from((0.25 * PI, Vec3::down()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::DOWN));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() > 0.);
     assert!(result.y() > 0.);
     assert!(result.z() == 0.);
@@ -72,8 +72,8 @@ fn should_rotate_around_down() {
 
 #[test]
 fn should_rotate_around_left() {
-    let rotation = Quat::from((0.25 * PI, Vec3::left()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::LEFT));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() == 0.);
     assert!(result.y() > 0.);
     assert!(result.z() < 0.);
@@ -81,8 +81,8 @@ fn should_rotate_around_left() {
 
 #[test]
 fn should_rotate_around_right() {
-    let rotation = Quat::from((0.25 * PI, Vec3::right()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::RIGHT));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() == 0.);
     assert!(result.y() > 0.);
     assert!(result.z() > 0.);
@@ -90,8 +90,8 @@ fn should_rotate_around_right() {
 
 #[test]
 fn should_rotate_around_forward() {
-    let rotation = Quat::from((0.25 * PI, Vec3::forward()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::FORWARD));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() == 0.);
     assert!(result.y() == 1.);
     assert!(result.z() == 0.);
@@ -99,8 +99,8 @@ fn should_rotate_around_forward() {
 
 #[test]
 fn should_rotate_around_backward() {
-    let rotation = Quat::from((0.25 * PI, Vec3::backward()));
-    let result = rotation.rotate(Vec3::forward());
+    let rotation = Quat::from((0.25 * PI, Vec3::BACKWARD));
+    let result = rotation.rotate(Vec3::FORWARD);
     assert!(result.x() == 0.);
     assert!(result.y() == 1.);
     assert!(result.z() == 0.);

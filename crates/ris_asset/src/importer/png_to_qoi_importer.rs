@@ -33,7 +33,7 @@ pub fn import(source: impl AsRef<Path>, target_dir: impl AsRef<Path>) -> RisResu
         ColorType::Rgb => Channels::RGB,
         ColorType::Rgba => Channels::RGBA,
         color_type => {
-            return ris_error::new_result!(
+            return ris_error::new!(
                 "cannot encode qoi. unsupported color type: {:?}",
                 color_type
             );
@@ -50,7 +50,8 @@ pub fn import(source: impl AsRef<Path>, target_dir: impl AsRef<Path>) -> RisResu
 
     let encoded = qoi::encode(&pixels, desc)?;
 
-    let mut output = crate::asset_importer::create_file(source, target_dir, OUT_EXT_QOI)?;
+    let target = crate::asset_importer::target_path(source, target_dir, OUT_EXT_QOI)?;
+    let mut output = crate::asset_importer::create_file(target)?;
     ris_io::write(&mut output, &encoded)?;
 
     Ok(())

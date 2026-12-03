@@ -179,7 +179,7 @@ impl ShaderStage {
 
                 ris_log::error!("{}\n\nsource:\n{}\nerror:\n{}", base_message, log_source, e,);
 
-                ris_error::new!("{}. check log for more infos.", base_message)
+                ris_error::new_error!("{}. check log for more infos.", base_message)
             })?;
 
         Ok(Some(artifact))
@@ -357,7 +357,8 @@ pub fn import(
         let extension = extensions[i];
 
         if let Some(artifact) = artifact {
-            let mut output = crate::asset_importer::create_file(source, target_dir, extension)?;
+            let target = crate::asset_importer::target_path(source, target_dir, extension)?;
+            let mut output = crate::asset_importer::create_file(target)?;
             let bytes = artifact.as_binary_u8();
 
             ris_io::write(&mut output, bytes)?;
@@ -399,7 +400,7 @@ fn preproc_assert(value: bool, message: &str, file: &str, line: usize) -> RisRes
 }
 
 fn preproc_fail<T>(message: &str, file: &str, line: usize) -> RisResult<T> {
-    ris_error::new_result!("preproc assert failed: {} in {}:{}", message, file, line,)
+    ris_error::new!("preproc assert failed: {} in {}:{}", message, file, line,)
 }
 
 struct ResolveIncludeArgs<'a> {
@@ -456,7 +457,7 @@ fn resolve_include(args: ResolveIncludeArgs) -> RisResult<String> {
             error_message.push_str(&format!("\n{} {:?}", i + 1, dependency));
         }
 
-        return ris_error::new_result!("{}", error_message);
+        return ris_error::new!("{}", error_message);
     }
 
     dependency_history.push(include_path.clone());

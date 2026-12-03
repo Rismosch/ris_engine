@@ -30,17 +30,12 @@ pub struct Bvec4(pub bool, pub bool, pub bool, pub bool);
 //
 
 impl Vec2 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
 }
 
 impl From<[f32; 2]> for Vec2 {
@@ -56,41 +51,18 @@ impl From<Vec2> for [f32; 2] {
 }
 
 impl Vec3 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
-
-    pub fn right() -> Vec3 {
-        Vec3(1., 0., 0.)
-    }
-
-    pub fn left() -> Vec3 {
-        Vec3(-1., 0., 0.)
-    }
-
-    pub fn forward() -> Vec3 {
-        Vec3(0., 1., 0.)
-    }
-
-    pub fn backward() -> Vec3 {
-        Vec3(0., -1., 0.)
-    }
-
-    pub fn up() -> Vec3 {
-        Vec3(0., 0., 1.)
-    }
-
-    pub fn down() -> Vec3 {
-        Vec3(0., 0., -1.)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
+    pub const RIGHT: Self = Self(1., 0., 0.);
+    pub const LEFT: Self = Self(-1., 0., 0.);
+    pub const FORWARD: Self = Self(0., 1., 0.);
+    pub const BACKWARD: Self = Self(0., -1., 0.);
+    pub const UP: Self = Self(0., 0., 1.);
+    pub const DOWN: Self = Self(0., 0., -1.);
 }
 
 impl From<[f32; 3]> for Vec3 {
@@ -106,17 +78,12 @@ impl From<Vec3> for [f32; 3] {
 }
 
 impl Vec4 {
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(value, value, value, value)
     }
 
-    pub fn zero() -> Self {
-        Self::init(0.0)
-    }
-
-    pub fn one() -> Self {
-        Self::init(1.0)
-    }
+    pub const ZERO: Self = Self::init(0.);
+    pub const ONE: Self = Self::init(1.);
 }
 
 impl From<Mat2> for Vec4 {
@@ -184,28 +151,28 @@ impl Vec2 {
         self.1
     }
 
-    pub fn set_x(&mut self, x: f32) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: f32) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_r(&mut self, r: f32) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: f32) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_s(&mut self, s: f32) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: f32) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 }
 
@@ -246,40 +213,40 @@ impl Vec3 {
         self.2
     }
 
-    pub fn set_x(&mut self, x: f32) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: f32) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_z(&mut self, z: f32) {
-        self.2 = z
+    pub fn z_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_r(&mut self, r: f32) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: f32) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_s(&mut self, s: f32) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: f32) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_p(&mut self, p: f32) {
-        self.2 = p
+    pub fn p_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 }
 
@@ -332,52 +299,52 @@ impl Vec4 {
         self.3
     }
 
-    pub fn set_x(&mut self, x: f32) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: f32) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_z(&mut self, z: f32) {
-        self.2 = z
+    pub fn z_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_w(&mut self, w: f32) {
-        self.3 = w
+    pub fn w_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 
-    pub fn set_r(&mut self, r: f32) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: f32) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_a(&mut self, a: f32) {
-        self.3 = a
+    pub fn a_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 
-    pub fn set_s(&mut self, s: f32) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: f32) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_p(&mut self, p: f32) {
-        self.2 = p
+    pub fn p_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_q(&mut self, q: f32) {
-        self.3 = q
+    pub fn q_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 }
 
@@ -406,28 +373,28 @@ impl Bvec2 {
         self.1
     }
 
-    pub fn set_x(&mut self, x: bool) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: bool) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_r(&mut self, r: bool) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: bool) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_s(&mut self, s: bool) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: bool) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 }
 
@@ -468,40 +435,40 @@ impl Bvec3 {
         self.2
     }
 
-    pub fn set_x(&mut self, x: bool) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: bool) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_z(&mut self, z: bool) {
-        self.2 = z
+    pub fn mut_z(&mut self) -> &mut bool {
+        &mut self.2
     }
 
-    pub fn set_r(&mut self, r: bool) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: bool) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: bool) {
-        self.2 = b
+    pub fn b_mut(&mut self) -> &mut bool {
+        &mut self.2
     }
 
-    pub fn set_s(&mut self, s: bool) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: bool) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_p(&mut self, p: bool) {
-        self.2 = p
+    pub fn p_mut(&mut self) -> &mut bool {
+        &mut self.2
     }
 }
 
@@ -554,52 +521,52 @@ impl Bvec4 {
         self.3
     }
 
-    pub fn set_x(&mut self, x: bool) {
-        self.0 = x
+    pub fn x_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_y(&mut self, y: bool) {
-        self.1 = y
+    pub fn y_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_z(&mut self, z: bool) {
-        self.2 = z
+    pub fn z_mut(&mut self) -> &mut bool {
+        &mut self.2
     }
 
-    pub fn set_w(&mut self, w: bool) {
-        self.3 = w
+    pub fn w_mut(&mut self) -> &mut bool {
+        &mut self.3
     }
 
-    pub fn set_r(&mut self, r: bool) {
-        self.0 = r
+    pub fn r_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: bool) {
-        self.1 = g
+    pub fn g_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: bool) {
-        self.2 = b
+    pub fn b_mut(&mut self) -> &mut bool {
+        &mut self.2
     }
 
-    pub fn set_a(&mut self, a: bool) {
-        self.3 = a
+    pub fn a_mut(&mut self) -> &mut bool {
+        &mut self.3
     }
 
-    pub fn set_s(&mut self, s: bool) {
-        self.0 = s
+    pub fn s_mut(&mut self) -> &mut bool {
+        &mut self.0
     }
 
-    pub fn set_t(&mut self, t: bool) {
-        self.1 = t
+    pub fn t_mut(&mut self) -> &mut bool {
+        &mut self.1
     }
 
-    pub fn set_p(&mut self, p: bool) {
-        self.2 = p
+    pub fn p_mut(&mut self) -> &mut bool {
+        &mut self.2
     }
 
-    pub fn set_q(&mut self, q: bool) {
-        self.3 = q
+    pub fn q_mut(&mut self) -> &mut bool {
+        &mut self.3
     }
 }
 
