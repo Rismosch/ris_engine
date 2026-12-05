@@ -75,7 +75,7 @@ def run(src_path, dst_path, log_callback=None):
     # write header
     md = ""
     md += "# Bibliography\n"
-    md += f"generated on (YYYY-MM-DD): {date.today().isoformat()}\n"
+    md += f"generated on {date.today().isoformat()} (YYYY-MM-DD)\n"
 
     # convert entries
     log(f"convert entries...")
@@ -98,13 +98,18 @@ def run(src_path, dst_path, log_callback=None):
             case "book":
                 author = get_field(entry, "author")
                 title = get_field(entry, "title")
-                edition = int(get_field(entry, "edition"))
+                subtitle = get_field(entry, "subtitle")
+                edition = get_field(entry, "edition")
                 publisher = get_field(entry, "publisher")
                 year = get_field(entry, "year")
 
                 line += f"{format_authors(author)}."
-                line += f" _{title}_."
-                line += f" {ordinal(edition)} ed."
+                line += f" _{title}"
+                if subtitle is not None:
+                    line += f" - {subtitle}"
+                line += "_."
+                if edition is not None:
+                    line += f" {ordinal(int(edition))} ed."
                 line += f" {publisher},"
                 line += f" {year}"
 
