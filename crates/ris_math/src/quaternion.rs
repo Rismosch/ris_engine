@@ -2,9 +2,9 @@ use crate::affine;
 use crate::vector::Vec3;
 use crate::vector::Vec4;
 
-//
+//==============================================================================
 // definition
-//
+//==============================================================================
 
 #[derive(Debug, Clone, Copy)]
 #[repr(C)]
@@ -12,9 +12,9 @@ pub struct Quat(pub f32, pub f32, pub f32, pub f32);
 
 pub type AngleAxis = (f32, Vec3);
 
-//
+//==============================================================================
 // constructors
-//
+//==============================================================================
 
 impl Quat {
     pub const IDENTITY: Self = Self(0., 0., 0., 1.);
@@ -30,7 +30,7 @@ impl Quat {
 
     pub fn look_at(direction: Vec3, up: Vec3) -> Self {
         let m = affine::look_at(direction, up);
-        affine::to_rotation(m)
+        affine::get_rotation(m)
     }
 }
 
@@ -94,9 +94,9 @@ impl From<Quat> for AngleAxis {
     }
 }
 
-//
+//==============================================================================
 // Components
-//
+//==============================================================================
 
 impl Quat {
     pub fn x(self) -> f32 {
@@ -194,9 +194,9 @@ impl std::ops::IndexMut<usize> for Quat {
     }
 }
 
-//
+//==============================================================================
 // functions
-//
+//==============================================================================
 
 impl Quat {
     // utility

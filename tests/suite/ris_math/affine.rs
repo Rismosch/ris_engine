@@ -22,8 +22,8 @@ fn should_convert_translation() {
 
         let t = rng.next_pos_3();
 
-        let m = affine::from_translation(t);
-        let t_ = affine::to_translation(m);
+        let m = affine::translation(t);
+        let t_ = affine::get_translation(m);
 
         assert_vec3_feq!(t, t_);
     });
@@ -40,8 +40,8 @@ fn should_convert_rotation() {
 
         let r = rng.next_rot();
 
-        let m = affine::from_rotation(r);
-        let r_ = affine::to_rotation(m);
+        let m = affine::rotation(r);
+        let r_ = affine::get_rotation(m);
 
         assert_quat_feq!(r, r_);
     });
@@ -58,8 +58,8 @@ fn should_convert_scale() {
 
         let s = rng.next_pos_3();
 
-        let m = affine::from_scale(s);
-        let s_ = affine::to_scale(m);
+        let m = affine::scale(s);
+        let s_ = affine::get_scale(m);
 
         assert_vec3_feq!(s, s_);
     });

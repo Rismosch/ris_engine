@@ -4,9 +4,9 @@ use crate::vector::Vec4;
 
 const MIN_NORM: f32 = 0.000_001f32;
 
-//
+//==============================================================================
 // definition
-//
+//==============================================================================
 
 // the first number in the type is the number of columns, the second is the number of rows. note
 // that the vecs are columns, not rows!
@@ -47,9 +47,9 @@ pub struct Mat4x3(pub Vec3, pub Vec3, pub Vec3, pub Vec3);
 #[repr(C)]
 pub struct Mat4(pub Vec4, pub Vec4, pub Vec4, pub Vec4);
 
-//
+//==============================================================================
 // constructors
-//
+//==============================================================================
 
 impl Default for Mat2 {
     fn default() -> Self {
@@ -198,9 +198,9 @@ impl From<Mat4> for Mat3 {
     }
 }
 
-//
+//==============================================================================
 // components
-//
+//==============================================================================
 
 impl std::ops::Index<usize> for Mat2 {
     type Output = Vec2;
@@ -454,9 +454,9 @@ impl std::ops::IndexMut<usize> for Mat4 {
     }
 }
 
-//
+//==============================================================================
 // operations
-//
+//==============================================================================
 
 impl std::ops::Mul<Mat2> for Vec2 {
     type Output = Vec2;
@@ -628,9 +628,9 @@ impl std::ops::Mul<Mat4> for Mat4 {
     }
 }
 
-//
+//==============================================================================
 // functions
-//
+//==============================================================================
 
 impl Mat2 {
     /// multiply matrix self by matrix rhs component-wise. i.e., result.i.j is the scalar product

@@ -13,11 +13,11 @@ const TRACING: bool = false;
 /// Assertions are removed in release builds, thus making it act like an
 /// `UnsafeCell`.
 ///
-/// This is very useful, to share data between threads, without expensive 
+/// This is very useful, to share data between threads, without expensive
 /// locking mechanisms.
 pub struct ArefCell<T: ?Sized> {
-    /// positive values represent active immutable references, negative values 
-    /// represent active mutable references. isize::MAX represents a dropped 
+    /// positive values represent active immutable references, negative values
+    /// represent active mutable references. isize::MAX represents a dropped
     /// cell.
     #[cfg(feature = "validation_enabled")]
     refs: Arc<AtomicIsize>,
@@ -58,10 +58,7 @@ impl<T> ArefCell<T> {
 
             if TRACING {
                 let backtrace = ris_error::get_backtrace!();
-                ris_log::trace!(
-                    "BORROW prev_refs: {} backtrace: {}",
-                    prev_refs, backtrace,
-                );
+                ris_log::trace!("BORROW prev_refs: {} backtrace: {}", prev_refs, backtrace,);
             }
 
             ris_error::panic_assert!(

@@ -4,7 +4,7 @@ use crate::quaternion::Quat;
 use crate::vector::Vec3;
 
 /// returns a translation matrix
-pub fn from_translation(t: Vec3) -> Mat4 {
+pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
 
     let mut m = Mat4::init(1.0);
@@ -16,7 +16,7 @@ pub fn from_translation(t: Vec3) -> Mat4 {
 }
 
 /// converts a translation matrix to a translation vector
-pub fn to_translation(m: Mat4) -> Vec3 {
+pub fn get_translation(m: Mat4) -> Vec3 {
     let x = m.3.0;
     let y = m.3.1;
     let z = m.3.2;
@@ -25,7 +25,7 @@ pub fn to_translation(m: Mat4) -> Vec3 {
 }
 
 /// returns a rotation matrix
-pub fn from_rotation(r: Quat) -> Mat3 {
+pub fn rotation(r: Quat) -> Mat3 {
     let Quat(x, y, z, w) = r;
 
     let x2 = x + x;
@@ -59,7 +59,7 @@ pub fn from_rotation(r: Quat) -> Mat3 {
 }
 
 /// converts a rotation matrix to a quaternion
-pub fn to_rotation(m: Mat3) -> Quat {
+pub fn get_rotation(m: Mat3) -> Quat {
     let tr = m.0.0 + m.1.1 + m.2.2;
     if tr > 0.0 {
         let s = f32::sqrt(tr + 1.0);
@@ -110,7 +110,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 }
 
 /// returns a scale matrix
-pub fn from_scale(s: Vec3) -> Mat3 {
+pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
     let mut m = Mat3::init(1.0);
@@ -121,10 +121,10 @@ pub fn from_scale(s: Vec3) -> Mat3 {
     m
 }
 
-/// converts a trs matrix to a scale
+/// converts a scale matrix to a scale
 ///
 /// **NOTE:** if you want to extract a scale from a trs matrix, use `decompose_trs` instead
-pub fn to_scale(m: Mat3) -> Vec3 {
+pub fn get_scale(m: Mat3) -> Vec3 {
     let x = m.0.0;
     let y = m.1.1;
     let z = m.2.2;
@@ -134,9 +134,9 @@ pub fn to_scale(m: Mat3) -> Vec3 {
 
 /// returns a translation-rotation-scale matrix
 pub fn trs(t: Vec3, r: Quat, s: Vec3) -> Mat4 {
-    let t = from_translation(t);
-    let r = Mat4::from(from_rotation(r));
-    let s = Mat4::from(from_scale(s));
+    let t = translation(t);
+    let r = Mat4::from(rotation(r));
+    let s = Mat4::from(scale(s));
 
     t * r * s
 }
@@ -151,7 +151,7 @@ pub struct DecomposedTrs {
 /// decomposes a trs matrix
 pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
     // compute translation
-    let translation = to_translation(m);
+    let translation = get_translation(m);
 
     // for the next steps we only care bout the top left 3x3 matrix
     let mut m = Mat3::from(m);
@@ -198,7 +198,7 @@ pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
     }
 
     // compute rotation
-    let rotation = to_rotation(m);
+    let rotation = get_rotation(m);
 
     // return
     DecomposedTrs {

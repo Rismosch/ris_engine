@@ -1,8 +1,8 @@
 use crate::matrix::Mat2;
 
-//
+//==============================================================================
 // definition
-//
+//==============================================================================
 
 #[derive(Debug, Default, Clone, Copy)]
 #[repr(C)]
@@ -25,9 +25,9 @@ pub struct Bvec3(pub bool, pub bool, pub bool);
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Bvec4(pub bool, pub bool, pub bool, pub bool);
 
-//
+//==============================================================================
 // constructors
-//
+//==============================================================================
 
 impl Vec2 {
     pub const fn init(value: f32) -> Self {
@@ -122,9 +122,9 @@ impl Bvec4 {
     }
 }
 
-//
+//==============================================================================
 // components
-//
+//==============================================================================
 
 impl Vec2 {
     pub fn x(self) -> f32 {
@@ -738,9 +738,9 @@ impl std::ops::IndexMut<usize> for Bvec4 {
     }
 }
 
-//
+//==============================================================================
 // operations
-//
+//==============================================================================
 
 impl std::ops::Add<f32> for Vec2 {
     type Output = Self;
@@ -1693,9 +1693,9 @@ impl std::ops::SubAssign<Vec4> for Vec4 {
     }
 }
 
-//
+//==============================================================================
 // common functions
-//
+//==============================================================================
 
 impl Vec2 {
     pub fn radians(self) -> Self {
@@ -2053,9 +2053,9 @@ impl Vec4 {
     }
 }
 
-//
+//==============================================================================
 // geometric functions
-//
+//==============================================================================
 
 impl Vec2 {
     pub fn length_squared(self) -> f32 {
@@ -2086,7 +2086,8 @@ impl Vec2 {
         if n_ref.dot(i) < 0. { self } else { -self }
     }
 
-    /// for the incident vector self and surface orientation n, returns the reflection direction
+    /// for the incident vector self and surface orientation n, returns the
+    /// reflection direction
     ///
     /// n must already be normalized in order to achieve the desired result.
     pub fn reflect(self, n: Self) -> Self {
@@ -2094,11 +2095,11 @@ impl Vec2 {
         i - 2. * n.dot(i) * n
     }
 
-    /// for the incident vector self and surface normal n, and the ratio of indices of refraction
-    /// eta, return the refraction vector
+    /// for the incident vector self and surface normal n, and the ratio of
+    /// indices of refraction eta, return the refraction vector
     ///
-    /// the input parameters for the incident vector self and the surface normal n must already by
-    /// normalized to get the desired results
+    /// the input parameters for the incident vector self and the surface normal
+    /// n must already by normalized to get the desired results
     pub fn refract(self, n: Self, eta: f32) -> Self {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
@@ -2147,7 +2148,8 @@ impl Vec3 {
         if n_ref.dot(i) < 0. { self } else { -self }
     }
 
-    /// for the incident vector self and surface orientation n, returns the reflection direction
+    /// for the incident vector self and surface orientation n, returns the
+    /// reflection direction
     ///
     /// n must already be normalized in order to achieve the desired result.
     pub fn reflect(self, n: Self) -> Self {
@@ -2155,11 +2157,11 @@ impl Vec3 {
         i - 2. * n.dot(i) * n
     }
 
-    /// for the incident vector self and surface normal n, and the ratio of indices of refraction
-    /// eta, return the refraction vector
+    /// for the incident vector self and surface normal n, and the ratio of
+    /// indices of refraction eta, return the refraction vector
     ///
-    /// the input parameters for the incident vector self and the surface normal n must already by
-    /// normalized to get the desired results
+    /// the input parameters for the incident vector self and the surface normal
+    /// n must already by normalized to get the desired results
     pub fn refract(self, n: Self, eta: f32) -> Self {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
@@ -2200,7 +2202,8 @@ impl Vec4 {
         if n_ref.dot(i) < 0. { self } else { -self }
     }
 
-    /// for the incident vector self and surface orientation n, returns the reflection direction
+    /// for the incident vector self and surface orientation n, returns the
+    /// reflection direction
     ///
     /// n must already be normalized in order to achieve the desired result.
     pub fn reflect(self, n: Self) -> Self {
@@ -2208,11 +2211,11 @@ impl Vec4 {
         i - 2. * n.dot(i) * n
     }
 
-    /// for the incident vector self and surface normal n, and the ratio of indices of refraction
-    /// eta, return the refraction vector
+    /// for the incident vector self and surface normal n, and the ratio of
+    /// indices of refraction eta, return the refraction vector
     ///
-    /// the input parameters for the incident vector self and the surface normal n must already by
-    /// normalized to get the desired results
+    /// the input parameters for the incident vector self and the surface normal
+    /// n must already by normalized to get the desired results
     pub fn refract(self, n: Self, eta: f32) -> Self {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
@@ -2436,11 +2439,19 @@ impl Bvec4 {
     }
 }
 
-//
+//==============================================================================
 // 3d functions
-//
+//==============================================================================
 
 impl Vec3 {
+    pub fn direction(self) -> Vec4 {
+        Vec4(self.0, self.1, self.2, 0.0)
+    }
+
+    pub fn point(self) -> Vec4 {
+        Vec4(self.0, self.1, self.2, 1.0)
+    }
+
     pub fn angle(a: Self, b: Self) -> f32 {
         let d = a.dot(b);
         let m = a.length() * b.length();
