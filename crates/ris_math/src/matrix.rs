@@ -4,9 +4,9 @@ use crate::vector::Vec4;
 
 const MIN_NORM: f32 = 0.000_001f32;
 
-//
+//==============================================================================
 // definition
-//
+//==============================================================================
 
 // the first number in the type is the number of columns, the second is the number of rows. note
 // that the vecs are columns, not rows!
@@ -47,44 +47,40 @@ pub struct Mat4x3(pub Vec3, pub Vec3, pub Vec3, pub Vec3);
 #[repr(C)]
 pub struct Mat4(pub Vec4, pub Vec4, pub Vec4, pub Vec4);
 
-//
+//==============================================================================
 // constructors
-//
+//==============================================================================
 
 impl Default for Mat2 {
     fn default() -> Self {
-        Self::identity()
+        Self::IDENTITY
     }
 }
 
 impl Default for Mat3 {
     fn default() -> Self {
-        Self::identity()
+        Self::IDENTITY
     }
 }
 
 impl Default for Mat4 {
     fn default() -> Self {
-        Self::identity()
+        Self::IDENTITY
     }
 }
 
 impl Mat2 {
-    pub fn identity() -> Self {
-        Self::init(1.0)
-    }
+    pub const IDENTITY: Self = Self::init(1.0);
 
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(Vec2(value, 0.0), Vec2(0.0, value))
     }
 }
 
 impl Mat3 {
-    pub fn identity() -> Self {
-        Self::init(1.0)
-    }
+    pub const IDENTITY: Self = Self::init(1.0);
 
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(
             Vec3(value, 0.0, 0.0),
             Vec3(0.0, value, 0.0),
@@ -94,11 +90,9 @@ impl Mat3 {
 }
 
 impl Mat4 {
-    pub fn identity() -> Self {
-        Self::init(1.0)
-    }
+    pub const IDENTITY: Self = Self::init(1.0);
 
-    pub fn init(value: f32) -> Self {
+    pub const fn init(value: f32) -> Self {
         Self(
             Vec4(value, 0.0, 0.0, 0.0),
             Vec4(0.0, value, 0.0, 0.0),
@@ -204,9 +198,9 @@ impl From<Mat4> for Mat3 {
     }
 }
 
-//
+//==============================================================================
 // components
-//
+//==============================================================================
 
 impl std::ops::Index<usize> for Mat2 {
     type Output = Vec2;
@@ -460,9 +454,9 @@ impl std::ops::IndexMut<usize> for Mat4 {
     }
 }
 
-//
+//==============================================================================
 // operations
-//
+//==============================================================================
 
 impl std::ops::Mul<Mat2> for Vec2 {
     type Output = Vec2;
@@ -634,9 +628,9 @@ impl std::ops::Mul<Mat4> for Mat4 {
     }
 }
 
-//
+//==============================================================================
 // functions
-//
+//==============================================================================
 
 impl Mat2 {
     /// multiply matrix self by matrix rhs component-wise. i.e., result.i.j is the scalar product
@@ -963,43 +957,24 @@ impl Mat3 {
 
     /// returns a matrix that is the inverse of self
     pub fn inverse(self) -> Option<Self> {
-        let det = self.determinant();
+        let a = self.0;
+        let b = self.1;
+        let c = self.2;
+
+        let r0 = b.cross(c);
+        let r1 = c.cross(a);
+        let r2 = a.cross(b);
+
+        let det = r2.dot(c);
         if det.abs() < MIN_NORM {
-            return None; // matrix is not invertible
+            return None;
         }
 
-        let Mat3(Vec3(a, b, c), Vec3(d, e, f), Vec3(g, h, i)) = self;
-
-        // matrix of minors
-        let mut mm = Mat3::default();
-
-        mm.0.0 = Mat2(Vec2(e, f), Vec2(h, i)).determinant();
-        mm.1.0 = Mat2(Vec2(b, c), Vec2(h, i)).determinant();
-        mm.2.0 = Mat2(Vec2(b, c), Vec2(e, f)).determinant();
-
-        mm.0.1 = Mat2(Vec2(d, f), Vec2(g, i)).determinant();
-        mm.1.1 = Mat2(Vec2(a, c), Vec2(g, i)).determinant();
-        mm.2.1 = Mat2(Vec2(a, c), Vec2(d, f)).determinant();
-
-        mm.0.2 = Mat2(Vec2(d, e), Vec2(g, h)).determinant();
-        mm.1.2 = Mat2(Vec2(a, b), Vec2(g, h)).determinant();
-        mm.2.2 = Mat2(Vec2(a, b), Vec2(d, e)).determinant();
-
-        // matrix of cofactors
-        let mut mcf = mm;
-
-        mcf.0.1 *= -1.;
-        mcf.1.0 *= -1.;
-        mcf.1.2 *= -1.;
-        mcf.2.1 *= -1.;
-
-        // adjucate matrix
-        let madj = mcf.transpose();
-
-        // multiply by 1 / det
-        let r = Mat3(madj.0 / det, madj.1 / det, madj.2 / det);
-
-        Some(r)
+        Some(Self(
+            Vec3(r0.0, r1.0, r2.0) / det,
+            Vec3(r0.1, r1.1, r2.1) / det,
+            Vec3(r0.2, r1.2, r2.2) / det,
+        ))
     }
 }
 
@@ -1320,54 +1295,41 @@ impl Mat4 {
 
     /// returns a matrix that is the inverse of self
     pub fn inverse(self) -> Option<Self> {
-        let det = self.determinant();
+        let a = Vec3(self.0.0, self.1.0, self.2.0);
+        let b = Vec3(self.0.1, self.1.1, self.2.1);
+        let c = Vec3(self.0.2, self.1.2, self.2.2);
+        let d = Vec3(self.0.3, self.1.3, self.2.3);
+
+        let x = self.3.0;
+        let y = self.3.1;
+        let z = self.3.2;
+        let w = self.3.3;
+
+        let s = a.cross(b);
+        let t = c.cross(d);
+        let u = a * y - b * x;
+        let v = c * w - d * z;
+
+        let det = s.dot(v) + t.dot(u);
         if det.abs() < MIN_NORM {
-            return None; // matrix is not invertible
+            return None;
         }
 
-        let Mat4(Vec4(a, b, c, d), Vec4(e, f, g, h), Vec4(i, j, k, l), Vec4(m, n, o, p)) = self;
+        let s = s / det;
+        let t = t / det;
+        let u = u / det;
+        let v = v / det;
 
-        // matrix of minors
-        let mut mm = Mat4::default();
+        let r0 = b.cross(v) + t * y;
+        let r1 = v.cross(a) - t * x;
+        let r2 = d.cross(u) + s * w;
+        let r3 = u.cross(c) - s * z;
 
-        mm.0.0 = Mat3(Vec3(f, g, h), Vec3(j, k, l), Vec3(n, o, p)).determinant();
-        mm.1.0 = Mat3(Vec3(b, c, d), Vec3(j, k, l), Vec3(n, o, p)).determinant();
-        mm.2.0 = Mat3(Vec3(b, c, d), Vec3(f, g, h), Vec3(n, o, p)).determinant();
-        mm.3.0 = Mat3(Vec3(b, c, d), Vec3(f, g, h), Vec3(j, k, l)).determinant();
-
-        mm.0.1 = Mat3(Vec3(e, g, h), Vec3(i, k, l), Vec3(m, o, p)).determinant();
-        mm.1.1 = Mat3(Vec3(a, c, d), Vec3(i, k, l), Vec3(m, o, p)).determinant();
-        mm.2.1 = Mat3(Vec3(a, c, d), Vec3(e, g, h), Vec3(m, o, p)).determinant();
-        mm.3.1 = Mat3(Vec3(a, c, d), Vec3(e, g, h), Vec3(i, k, l)).determinant();
-
-        mm.0.2 = Mat3(Vec3(e, f, h), Vec3(i, j, l), Vec3(m, n, p)).determinant();
-        mm.1.2 = Mat3(Vec3(a, b, d), Vec3(i, j, l), Vec3(m, n, p)).determinant();
-        mm.2.2 = Mat3(Vec3(a, b, d), Vec3(e, f, h), Vec3(m, n, p)).determinant();
-        mm.3.2 = Mat3(Vec3(a, b, d), Vec3(e, f, h), Vec3(i, j, l)).determinant();
-
-        mm.0.3 = Mat3(Vec3(e, f, g), Vec3(i, j, k), Vec3(m, n, o)).determinant();
-        mm.1.3 = Mat3(Vec3(a, b, c), Vec3(i, j, k), Vec3(m, n, o)).determinant();
-        mm.2.3 = Mat3(Vec3(a, b, c), Vec3(e, f, g), Vec3(m, n, o)).determinant();
-        mm.3.3 = Mat3(Vec3(a, b, c), Vec3(e, f, g), Vec3(i, j, k)).determinant();
-
-        // matrix of cofactors
-        let mut mcf = mm;
-
-        mcf.0.1 *= -1.;
-        mcf.0.3 *= -1.;
-        mcf.1.0 *= -1.;
-        mcf.1.2 *= -1.;
-        mcf.2.1 *= -1.;
-        mcf.2.3 *= -1.;
-        mcf.3.0 *= -1.;
-        mcf.3.2 *= -1.;
-
-        // adjugate matrix
-        let madj = mcf.transpose();
-
-        // multiply by 1 / det
-        let r = Mat4(madj.0 / det, madj.1 / det, madj.2 / det, madj.3 / det);
-
-        Some(r)
+        Some(Self(
+            Vec4(r0.0, r0.1, r0.2, -b.dot(t)),
+            Vec4(r1.0, r1.1, r1.2, a.dot(t)),
+            Vec4(r2.0, r2.1, r2.2, -d.dot(s)),
+            Vec4(r3.0, r3.1, r3.2, c.dot(s)),
+        ))
     }
 }

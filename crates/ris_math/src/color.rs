@@ -5,16 +5,16 @@ use crate::vector::Vec4;
 
 pub const MIN_NORM: f32 = 1.0 / 255.0;
 
-//
+//==============================================================================
 // errors
-//
+//==============================================================================
 
-ris_error::declare_error!(NotEnoughElements, "not enough elements");
-ris_error::declare_error!(InvalidHex, "invalid hex");
+ris_error::declare_simple_error!(NotEnoughElements, "not enough elements");
+ris_error::declare_simple_error!(InvalidHex, "invalid hex");
 
-//
+//==============================================================================
 // traits
-//
+//==============================================================================
 
 pub trait Color<const N: usize>: std::fmt::Debug + Default + Clone + Copy {
     fn try_from_f32(v: impl IntoIterator<Item = f32>) -> Result<Self, NotEnoughElements>
@@ -110,9 +110,9 @@ pub trait ByteColor<const N: usize>: Color<N> {
     }
 }
 
-//
+//==============================================================================
 // structs
-//
+//==============================================================================
 
 /// r: red
 /// g: green
@@ -158,58 +158,28 @@ pub struct OkLaba(pub f32, pub f32, pub f32, pub f32);
 /// c: chroma / saturation
 /// h: hue
 /// a: alpha
-#[derive(Debug, Default, Clone, Copy)]
+#[derive(Debug, Default, Clone, Copy)
 pub struct OkLcha(pub f32, pub f32, pub f32, pub f32);
 
-//
+//==============================================================================
 // constructors
-//
+//==============================================================================
 
 impl Rgb {
-    pub fn black() -> Rgb {
-        Rgb(0.0, 0.0, 0.0)
-    }
-
-    pub fn white() -> Rgb {
-        Rgb(1.0, 1.0, 1.0)
-    }
-
-    pub fn red() -> Rgb {
-        Rgb(1.0, 0.0, 0.0)
-    }
-
-    pub fn green() -> Rgb {
-        Rgb(0.0, 1.0, 0.0)
-    }
-
-    pub fn blue() -> Rgb {
-        Rgb(0.0, 0.0, 1.0)
-    }
-
-    pub fn cyan() -> Rgb {
-        Rgb(0.0, 1.0, 1.0)
-    }
-
-    pub fn magenta() -> Rgb {
-        Rgb(1.0, 0.0, 1.0)
-    }
-
-    pub fn yellow() -> Rgb {
-        Rgb(1.0, 1.0, 0.0)
-    }
-
-    pub fn gray() -> Rgb {
-        Rgb(0.5, 0.5, 0.5)
-    }
-
-    pub fn grey() -> Rgb {
-        Self::gray()
-    }
+    pub const BLACK: Self = Rgb(0.0, 0.0, 0.0);
+    pub const WHITE: Self = Rgb(1.0, 1.0, 1.0);
+    pub const RED: Self = Rgb(1.0, 0.0, 0.0);
+    pub const GREEN: Self = Rgb(0.0, 1.0, 0.0);
+    pub const BLUE: Self = Rgb(0.0, 0.0, 1.0);
+    pub const CYAN: Self = Rgb(0.0, 1.0, 1.0);
+    pub const MAGENTA: Self = Rgb(1.0, 0.0, 1.0);
+    pub const YELLOW: Self = Rgb(1.0, 1.0, 0.0);
+    pub const GRAY: Self = Rgb(0.5, 0.5, 0.5);
 }
 
-//
+//==============================================================================
 // conversion
-//
+//==============================================================================
 
 impl From<Rgb> for OkLab {
     fn from(value: Rgb) -> Self {
@@ -325,9 +295,9 @@ impl From<OkLcha> for Rgba {
     }
 }
 
-//
+//==============================================================================
 // components
-//
+//==============================================================================
 
 impl Rgb {
     pub fn r(self) -> f32 {
@@ -342,16 +312,16 @@ impl Rgb {
         self.2
     }
 
-    pub fn set_r(&mut self, r: f32) {
-        self.0 = r;
+    pub fn r_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: f32) {
-        self.1 = g;
+    pub fn g_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b;
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 }
 
@@ -368,16 +338,16 @@ impl OkLab {
         self.2
     }
 
-    pub fn set_l(&mut self, l: f32) {
-        self.0 = l;
+    pub fn l_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_a(&mut self, a: f32) {
-        self.1 = a;
+    pub fn a_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b;
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 }
 
@@ -394,16 +364,16 @@ impl OkLch {
         self.2
     }
 
-    pub fn set_l(&mut self, l: f32) {
-        self.0 = l;
+    pub fn l_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_c(&mut self, c: f32) {
-        self.1 = c;
+    pub fn c_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_h(&mut self, h: f32) {
-        self.2 = h;
+    pub fn h_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 }
 
@@ -424,20 +394,20 @@ impl Rgba {
         self.3
     }
 
-    pub fn set_r(&mut self, r: f32) {
-        self.0 = r;
+    pub fn r_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_g(&mut self, g: f32) {
-        self.1 = g;
+    pub fn g_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b;
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_alpha(&mut self, alpha: f32) {
-        self.3 = alpha;
+    pub fn alpha_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 }
 
@@ -458,20 +428,20 @@ impl OkLaba {
         self.3
     }
 
-    pub fn set_l(&mut self, l: f32) {
-        self.0 = l;
+    pub fn l_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_a(&mut self, a: f32) {
-        self.1 = a;
+    pub fn a_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_b(&mut self, b: f32) {
-        self.2 = b;
+    pub fn b_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_alpha(&mut self, alpha: f32) {
-        self.3 = alpha;
+    pub fn alpha_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 }
 
@@ -492,20 +462,20 @@ impl OkLcha {
         self.3
     }
 
-    pub fn set_l(&mut self, l: f32) {
-        self.0 = l;
+    pub fn l_mut(&mut self) -> &mut f32 {
+        &mut self.0
     }
 
-    pub fn set_c(&mut self, c: f32) {
-        self.1 = c;
+    pub fn c_mut(&mut self) -> &mut f32 {
+        &mut self.1
     }
 
-    pub fn set_h(&mut self, h: f32) {
-        self.2 = h;
+    pub fn h_mut(&mut self) -> &mut f32 {
+        &mut self.2
     }
 
-    pub fn set_alpha(&mut self, alpha: f32) {
-        self.3 = alpha;
+    pub fn alpha_mut(&mut self) -> &mut f32 {
+        &mut self.3
     }
 }
 
@@ -683,9 +653,9 @@ impl std::ops::IndexMut<usize> for OkLcha {
     }
 }
 
-//
+//==============================================================================
 // functions
-//
+//==============================================================================
 
 impl Rgb {
     pub fn with_alpha(self, alpha: f32) -> Rgba {
@@ -723,9 +693,9 @@ impl OkLcha {
     }
 }
 
-//
+//==============================================================================
 // trait impls
-//
+//==============================================================================
 
 impl Color<3> for Rgb {
     fn from_f32(values: [f32; 3]) -> Self {
@@ -797,9 +767,9 @@ impl Color4 for OkLcha {}
 impl ByteColor<3> for Rgb {}
 impl ByteColor<4> for Rgba {}
 
-//
+//==============================================================================
 // other
-//
+//==============================================================================
 
 #[derive(Debug, Default, Clone)]
 pub struct Gradient<T: Color<N>, const N: usize>(Vec<T>);

@@ -1,3 +1,4 @@
+use core::f32::consts::FRAC_PI_4;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -22,8 +23,8 @@ fn should_convert_translation() {
 
         let t = rng.next_pos_3();
 
-        let m = affine::from_translation(t);
-        let t_ = affine::to_translation(m);
+        let m = affine::translation(t);
+        let t_ = affine::get_translation(m);
 
         assert_vec3_feq!(t, t_);
     });
@@ -40,8 +41,8 @@ fn should_convert_rotation() {
 
         let r = rng.next_rot();
 
-        let m = affine::from_rotation(r);
-        let r_ = affine::to_rotation(m);
+        let m = affine::rotation(r);
+        let r_ = affine::get_rotation(m);
 
         assert_quat_feq!(r, r_);
     });
@@ -58,11 +59,84 @@ fn should_convert_scale() {
 
         let s = rng.next_pos_3();
 
-        let m = affine::from_scale(s);
-        let s_ = affine::to_scale(m);
+        let m = affine::scale(s);
+        let s_ = affine::get_scale(m);
 
         assert_vec3_feq!(s, s_);
     });
+}
+
+#[test]
+fn should_scale_along() {
+    let p = Vec3(1.0, 2.0, 3.0);
+
+    let sx = affine::scale_along(2.0, Vec3::RIGHT);
+    let sy = affine::scale_along(2.0, Vec3::FORWARD);
+    let sz = affine::scale_along(2.0, Vec3::UP);
+    let sp = affine::scale_along(-2.0, p.normalize());
+
+    let p_ = sx * p;
+    assert_vec3_feq!(p_, Vec3(2.0, 2.0, 3.0));
+    let p_ = sy * p;
+    assert_vec3_feq!(p_, Vec3(1.0, 4.0, 3.0));
+    let p_ = sz * p;
+    assert_vec3_feq!(p_, Vec3(1.0, 2.0, 6.0));
+    let p_ = sp * p;
+    assert_vec3_feq!(p_, Vec3(-2.0, -4.0, -6.0));
+}
+
+#[test]
+fn should_reflect() {
+    let p = Vec3(1.0, 2.0, 3.0);
+
+    let rx = affine::reflection(Vec3::RIGHT);
+    let ry = affine::reflection(Vec3::FORWARD);
+    let rz = affine::reflection(Vec3::UP);
+    let rp = affine::reflection(p.normalize());
+
+    let p_ = rx * p;
+    assert_vec3_feq!(p_, Vec3(-1.0, 2.0, 3.0));
+    let p_ = ry * p;
+    assert_vec3_feq!(p_, Vec3(1.0, -2.0, 3.0));
+    let p_ = rz * p;
+    assert_vec3_feq!(p_, Vec3(1.0, 2.0, -3.0));
+    let p_ = rp * p;
+    assert_vec3_feq!(p_, Vec3(-1.0, -2.0, -3.0));
+}
+
+#[test]
+fn should_involute() {
+    let p = Vec3(1.0, 2.0, 3.0);
+
+    let ix = affine::involution(Vec3::RIGHT);
+    let iy = affine::involution(Vec3::FORWARD);
+    let iz = affine::involution(Vec3::UP);
+    let ip = affine::involution(p.normalize());
+
+    let p_ = ix * p;
+    assert_vec3_feq!(p_, Vec3(1.0, -2.0, -3.0));
+    let p_ = iy * p;
+    assert_vec3_feq!(p_, Vec3(-1.0, 2.0, -3.0));
+    let p_ = iz * p;
+    assert_vec3_feq!(p_, Vec3(-1.0, -2.0, 3.0));
+    let p_ = ip * p;
+    assert_vec3_feq!(p_, p);
+}
+
+#[test]
+fn should_skew() {
+    let p = Vec3(1.0, 2.0, 3.0);
+
+    let sx = affine::skew(FRAC_PI_4, Vec3::RIGHT, Vec3::UP);
+    let sy = affine::skew(FRAC_PI_4, Vec3::FORWARD, Vec3::UP);
+    let sz = affine::skew(FRAC_PI_4, Vec3::UP, Vec3::BACKWARD);
+
+    let p_ = sx * p;
+    assert_vec3_feq!(p_, Vec3(4.0, 2.0, 3.0));
+    let p_ = sy * p;
+    assert_vec3_feq!(p_, Vec3(1.0, 5.0, 3.0));
+    let p_ = sz * p;
+    assert_vec3_feq!(p_, Vec3(1.0, 2.0, 1.0));
 }
 
 #[test]

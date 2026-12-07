@@ -35,7 +35,6 @@ impl SettingsSerializer {
     pub fn serialize(&self, settings: &Settings) -> RisResult<()> {
         ris_log::debug!("serializing settings...");
 
-        //let bytes = write_bytes(settings);
         let mut yaml = RisYaml::default();
         settings.serialize(&mut yaml);
 
@@ -91,14 +90,10 @@ fn deserialize(bytes: &[u8], app_info: &AppInfo) -> RisResult<Settings> {
             Ok(()) => (),
             Err(SerializeError::EntryWasEmpty) => (),
             Err(SerializeError::ParseFailed) => {
-                return ris_error::new_result!(
-                    "cannot parse value at line {}: {}",
-                    i,
-                    entry.raw_line
-                );
+                return ris_error::new!("cannot parse value at line {}: {}", i, entry.raw_line);
             }
             Err(SerializeError::UnkownKey) => {
-                return ris_error::new_result!("unkown key at line {}: {}", i, entry.raw_line);
+                return ris_error::new!("unkown key at line {}: {}", i, entry.raw_line);
             }
         }
     }

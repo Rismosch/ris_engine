@@ -3,8 +3,13 @@ use crate::matrix::Mat4;
 use crate::quaternion::Quat;
 use crate::vector::Vec3;
 
-/// returns a translation matrix
-pub fn from_translation(t: Vec3) -> Mat4 {
+//==============================================================================
+// translation
+//==============================================================================
+
+/// returns a matrix, which represents a translation by a vector `t` in 4D 
+/// homogeneous coordinate space
+pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
 
     let mut m = Mat4::init(1.0);
@@ -15,8 +20,8 @@ pub fn from_translation(t: Vec3) -> Mat4 {
     m
 }
 
-/// converts a translation matrix to a translation vector
-pub fn to_translation(m: Mat4) -> Vec3 {
+/// assumes a pure translation matrix to extract a translation vector
+pub fn get_translation(m: Mat4) -> Vec3 {
     let x = m.3.0;
     let y = m.3.1;
     let z = m.3.2;
@@ -24,8 +29,13 @@ pub fn to_translation(m: Mat4) -> Vec3 {
     Vec3(x, y, z)
 }
 
-/// returns a rotation matrix
-pub fn from_rotation(r: Quat) -> Mat3 {
+//==============================================================================
+// rotation
+//==============================================================================
+
+/// returns a matrix, which represents a rotation by a quaternion `r`, which is 
+/// assumed to have unit length
+pub fn rotation(r: Quat) -> Mat3 {
     let Quat(x, y, z, w) = r;
 
     let x2 = x + x;
@@ -58,8 +68,8 @@ pub fn from_rotation(r: Quat) -> Mat3 {
     m
 }
 
-/// converts a rotation matrix to a quaternion
-pub fn to_rotation(m: Mat3) -> Quat {
+/// assumes a pure rotation matrix to extract a rotation quaternion
+pub fn get_rotation(m: Mat3) -> Quat {
     let tr = m.0.0 + m.1.1 + m.2.2;
     if tr > 0.0 {
         let s = f32::sqrt(tr + 1.0);
@@ -99,7 +109,8 @@ pub fn to_rotation(m: Mat3) -> Quat {
     }
 }
 
-/// returns a rotation matrix, using direction and up
+/// returns a matrix, which represents an orientation, given by the vectors `up` 
+/// and `down`, which are assumed to have unit length
 pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     let m2 = up;
     let right = direction.cross(m2);
@@ -109,8 +120,12 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     Mat3(m0, m1, m2)
 }
 
-/// returns a scale matrix
-pub fn from_scale(s: Vec3) -> Mat3 {
+//==============================================================================
+// scale
+//==============================================================================
+
+/// returns a matrix, which represents an scale, given by the vector `s` 
+pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
     let mut m = Mat3::init(1.0);
@@ -121,10 +136,8 @@ pub fn from_scale(s: Vec3) -> Mat3 {
     m
 }
 
-/// converts a trs matrix to a scale
-///
-/// **NOTE:** if you want to extract a scale from a trs matrix, use `decompose_trs` instead
-pub fn to_scale(m: Mat3) -> Vec3 {
+/// assumes a pure scale matrix to extract a scale vector
+pub fn get_scale(m: Mat3) -> Vec3 {
     let x = m.0.0;
     let y = m.1.1;
     let z = m.2.2;
@@ -132,11 +145,128 @@ pub fn to_scale(m: Mat3) -> Vec3 {
     Vec3(x, y, z)
 }
 
+/// returns a scale matrix, which represents a scale by a factor `s` along the 
+/// vector `a`, which is assumed to have unit length
+pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
+    let Vec3(ax, ay, az) = a;
+
+    let s = s - 1.0;
+    let x = ax * s;
+    let y = ay * s;
+    let z = az * s;
+    let axay = x * ay;
+    let axaz = x * az;
+    let ayaz = y * az;
+
+    let mut m = Mat3::init(1.0);
+    m.0.0 = x * ax + 1.0;
+    m.0.1 = axay;
+    m.0.2 = axaz;
+    m.1.0 = axay;
+    m.1.1 = y * ay + 1.0;
+    m.1.2 = ayaz;
+    m.2.0 = axaz;
+    m.2.1 = ayaz;
+    m.2.2 = z * az + 1.0;
+
+    m
+}
+
+//==============================================================================
+// reflection
+//==============================================================================
+
+/// returns a reflection matrix, which represents a reflection through the plane 
+/// perpendicular to vector `a`, which is assumed to have unit length
+pub fn reflection(a: Vec3) -> Mat3 {
+    let Vec3(ax, ay, az) = a;
+
+    let x = ax * -2.0;
+    let y = ay * -2.0;
+    let z = az * -2.0;
+    let axay = x * ay;
+    let axaz = x * az;
+    let ayaz = y * az;
+
+    let mut m = Mat3::init(1.0);
+    m.0.0 = x * ax + 1.0;
+    m.0.1 = axay;
+    m.0.2 = axaz;
+    m.1.0 = axay;
+    m.1.1 = y * ay + 1.0;
+    m.1.2 = ayaz;
+    m.2.0 = axaz;
+    m.2.1 = ayaz;
+    m.2.2 = z * az + 1.0;
+
+    m
+}
+
+/// returns an involution matrix, which represents an involution through the 
+/// vector `a`, which is assumed to have unit length
+pub fn involution(a: Vec3) -> Mat3 {
+    let Vec3(ax, ay, az) = a;
+
+    let x = ax * 2.0;
+    let y = ay * 2.0;
+    let z = az * 2.0;
+    let axay = x * ay;
+    let axaz = x * az;
+    let ayaz = y * az;
+
+    let mut m = Mat3::init(1.0);
+    m.0.0 = x * ax - 1.0;
+    m.0.1 = axay;
+    m.0.2 = axaz;
+    m.1.0 = axay;
+    m.1.1 = y * ay - 1.0;
+    m.1.2 = ayaz;
+    m.2.0 = axaz;
+    m.2.1 = ayaz;
+    m.2.2 = z * az - 1.0;
+
+    m
+}
+
+//==============================================================================
+// skew
+//==============================================================================
+
+/// returns a matrix, which represents a skew by angle `t` along direction `a` 
+/// based on the projected length along the direction `b`. `a` and `b` are 
+/// assumed to have unit length
+pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
+    let Vec3(ax, ay, az) = a;
+    let Vec3(bx, by, bz) = b;
+    
+    let t = f32::tan(t);
+    let x = ax * t;
+    let y = ay * t;
+    let z = az * t;
+
+    let mut m = Mat3::init(1.0);
+    m.0.0 = x * bx + 1.0;
+    m.0.1 = y * bx;
+    m.0.2 = z * bx;
+    m.1.0 = x * by;
+    m.1.1 = y * by + 1.0;
+    m.1.2 = z * by;
+    m.2.0 = x * bz;
+    m.2.1 = y * bz;
+    m.2.2 = z * bz + 1.0;
+
+    m
+}
+
+//==============================================================================
+// TRS
+//==============================================================================
+
 /// returns a translation-rotation-scale matrix
 pub fn trs(t: Vec3, r: Quat, s: Vec3) -> Mat4 {
-    let t = from_translation(t);
-    let r = Mat4::from(from_rotation(r));
-    let s = Mat4::from(from_scale(s));
+    let t = translation(t);
+    let r = Mat4::from(rotation(r));
+    let s = Mat4::from(scale(s));
 
     t * r * s
 }
@@ -151,9 +281,9 @@ pub struct DecomposedTrs {
 /// decomposes a trs matrix
 pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
     // compute translation
-    let translation = to_translation(m);
+    let translation = get_translation(m);
 
-    // for the next steps we only care bout the top left 3x3 matrix
+    // for the next steps we only care about the top left 3x3 matrix
     let mut m = Mat3::from(m);
 
     // compute scale x and normalize 1st column
@@ -198,7 +328,7 @@ pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
     }
 
     // compute rotation
-    let rotation = to_rotation(m);
+    let rotation = get_rotation(m);
 
     // return
     DecomposedTrs {
