@@ -158,7 +158,7 @@ pub struct OkLaba(pub f32, pub f32, pub f32, pub f32);
 /// c: chroma / saturation
 /// h: hue
 /// a: alpha
-#[derive(Debug, Default, Clone, Copy)]
+#[derive(Debug, Default, Clone, Copy)
 pub struct OkLcha(pub f32, pub f32, pub f32, pub f32);
 
 //==============================================================================

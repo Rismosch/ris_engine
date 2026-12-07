@@ -59,18 +59,8 @@ def run(src_path, dst_path, log_callback=None):
 
     # sort entries
     log(f"sort entries...")
-    type_order = {
-        "book": 0,
-        "incollection": 1,
-        "article": 2,
-        "online": 3,
-        "misc": 4,
-    }
 
-    entries = sorted(
-        library.entries,
-        key = lambda entry: (type_order.get(entry.entry_type, 99), entry.entry_type)
-    )
+    entries = sorted(library.entries, key=lambda entry: entry.key)
 
     # write header
     md = ""
@@ -79,8 +69,7 @@ def run(src_path, dst_path, log_callback=None):
 
     # convert entries
     log(f"convert entries...")
-    previous_entry_type = None
-    for i, entry in enumerate(library.entries):
+    for i, entry in enumerate(entries):
         # progress
         N_string = f"{N}"
         i_string = f"{i+1}"
@@ -130,13 +119,8 @@ def run(src_path, dst_path, log_callback=None):
                 line += f"WARNING unknown entry type \"{entry.entry_type}\" for {entry.key}. fields:"
                 for field in entry.fields:
                     line += f"\n    - {field.key}: {field.value}"
-
-        # write to markdown
-        if previous_entry_type != entry_type:
-            md += f"## {entry_type.capitalize()}\n"
-            previous_entry_type = entry_type
         
-        md += f"- {line}\n"
+        md += f"{i + 1}. {line}\n"
 
     # write file...
     log("write file...")
