@@ -1,96 +1,13 @@
-% graphics gems
-% black book
-
-% vulkan + tutorial
-% Nov 10, 2024 - https://vulkan-tutorial.com/
-% https://docs.vulkan.org/spec/latest/chapters/limits.html
-% https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryPropertyFlagBits.html
-
-% json
-% https://www.rfc-editor.org/info/rfc8259/
-
-% interesting, but not incorperated yet:
-% - https://youtu.be/YJVYX8tllj4
-% 2026-12-07 - https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/
-
-% qoi
-% https://qoiformat.org/qoi-specification.pdf
-% https://qoiformat.org/
-
-% gltf
-% https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
-
-% inverse Z
-% Jul 10, 2024 - https://tomhultonharrop.com/mathematics/graphics/2023/08/06/reverse-z.html
-
-% glsl
-% Jan 24, 2024 - https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.20.pdf
-
-% sdl2
-% https://docs.rs/sdl2/latest/sdl2/messagebox/fn.show_message_box.html
-
-% rust
-% https://doc.rust-lang.org/cargo/reference/profiles.html
-% https://doc.rust-lang.org/std/backtrace/index.html
-% https://doc.rust-lang.org/cargo/reference/environment-variables.html?highlight=dynam#dynamic-library-paths
-
-% other stuff
-% Jul 24, 2025 - https://catlikecoding.com/unity/tutorials/pseudorandom-noise/perlin-noise/
-% Jul 10, 2024 - https://easings.net/
-
-% Jan 11, 2024 - https://en.wikipedia.org/wiki/ANSI_escape_code
-% https://en.wikipedia.org/wiki/Quaternion#Hamilton_product
-
-% learnopengl
-% 2026-12-07 - https://learnopengl.com/
-
-% glm
-% https://github.com/g-truc/glm
-
-% https://www.pcg-random.org/
-
 %===============================================================================
 % Books
 %===============================================================================
 
-@book{conway2003,
-  author    = {Conway, John H. and Smith, Derek A.},
-  title     = {On quaternions and octonions},
-  publisher = {CRC Press},
-  year      = {2003},
-}
-
-
-@book{hanson2006,
-  author    = {Hanson, Andrew J.},
-  title     = {Viszalizing Quaternions},
-  publisher = {Morgan Kaufmann},
-  edition   = {2},
-  year      = {2006},
-}
-
-@book{nystrom2014,
-  author    = {Nystrom, Robert},
-  title     = {Game Programming Patterns},
-  publisher = {Genever Benning},
-  year      = {2014},
-}
-
-@book{lengyel2016,
-  author    = {Lengyel, Eric},
-  title     = {Foundations of Game Engine Development Volume 1: Mathematics},
-  subtitle  = {Volume 1: Mathematics},
-  publisher = {Terathon Software},
-  year      = {2016},
-  note      = {Thirteenth printing},
-}
-
-@book{klabnik2018,
-  author    = {Klabnik, Steve and Nichols, Carol},
-  title     = {The Rust Programming Language},
-  publisher = {No Starch Press},
-  year      = {2018},
-  note      = {Fourth Printing},
+@book{abrash1997,
+  author    = {Abrash, Michael},
+  title     = {Michael Abrash's Graphics Programming Black Book, Special Edition},
+  publisher = {Coriolis Group Books},
+  year      = {1997},
+  note      = {Digital scan},
 }
 
 @book{akine-moeller2018,
@@ -102,20 +19,28 @@
   note      = {First issued in hardback 2019},
 }
 
-@book{gregory2019,
-  author    = {Gregory, Json},
-  title     = {Real-Time Rendering},
-  publisher = {CRC Press},
-  edition   = {3},
-  year      = {2019},
+@book{bos2022,
+  author    = {Bos, Mara},
+  title     = {Rust Atomics and Locks},
+  subtitle  = {Low-Level Concurrency in Practice},
+  publisher = {O'Reilly},
+  edition   = {1},
+  year      = {2022},
 }
 
-@book{williams2019,
-  author    = {Williams, Anthony},
-  title     = {C++ Concurrency in Action},
-  publisher = {Manning},
-  edition   = {2},
-  year      = {2019},
+@book{conway2003,
+  author    = {Conway, John H. and Smith, Derek A.},
+  title     = {On quaternions and octonions},
+  publisher = {CRC Press},
+  year      = {2003},
+}
+
+@book{glassner1991,
+  author    = {Glassner, Andrew S.},
+  title     = {Graphics Gems 2},
+  publisher = {Academic Press},
+  year      = {1991},
+  note      = {Digital Scan}
 }
 
 @book{gjengset2022,
@@ -126,13 +51,20 @@
   note      = {First Printing},
 }
 
-@book{bos2022,
-  author    = {Bos, Mara},
-  title     = {Rust Atomics and Locks},
-  subtitle  = {Low-Level Concurrency in Practice},
-  publisher = {O'Reilly},
-  edition   = {1},
-  year      = {2022},
+@book{gregory2019,
+  author    = {Gregory, Json},
+  title     = {Real-Time Rendering},
+  publisher = {CRC Press},
+  edition   = {3},
+  year      = {2019},
+}
+
+@book{hanson2006,
+  author    = {Hanson, Andrew J.},
+  title     = {Viszalizing Quaternions},
+  publisher = {Morgan Kaufmann},
+  edition   = {2},
+  year      = {2006},
 }
 
 @book{kakkar2024,
@@ -144,36 +76,82 @@
   year      = {2022},
 }
 
+@book{klabnik2018,
+  author    = {Klabnik, Steve and Nichols, Carol},
+  title     = {The Rust Programming Language},
+  publisher = {No Starch Press},
+  year      = {2018},
+  note      = {Fourth Printing},
+}
+
+@book{lengyel2016,
+  author    = {Lengyel, Eric},
+  title     = {Foundations of Game Engine Development Volume 1: Mathematics},
+  subtitle  = {Volume 1: Mathematics},
+  publisher = {Terathon Software},
+  year      = {2016},
+  note      = {Thirteenth printing},
+}
+
+@book{nystrom2014,
+  author    = {Nystrom, Robert},
+  title     = {Game Programming Patterns},
+  publisher = {Genever Benning},
+  year      = {2014},
+}
+
+@book{williams2019,
+  author    = {Williams, Anthony},
+  title     = {C++ Concurrency in Action},
+  publisher = {Manning},
+  edition   = {2},
+  year      = {2019},
+}
+
 %===============================================================================
 % Blog
 %===============================================================================
 
+@online{flick2021,
+  author       = {Flick, Jasper},
+  title        = {Perlin Noise},
+  date         = {2021-06-18},
+  url          = {https://catlikecoding.com/unity/tutorials/pseudorandom-noise/perlin-noise/},
+  urldate      = {2025-07-24},
+}
+
 @online{ottosson2020,
-  author       = {Björn Ottosson},
+  author       = {Ottosson, Björn},
   title        = {A perceptual color space for image processing},
   date         = {2020-12-23},
-  organization = {},
   url          = {https://bottosson.github.io/posts/oklab/},
   urldate      = {2023-12-12},
   note         = {OkLab},
 }
 
 @online{rosa2026-03,
-  author       = {David Álvarez Rosa},
+  author       = {Rosa, David Álvarez},
   title        = {Optimizing a Lock-Free Ring Buffer},
   date         = {2026-03-24},
-  organization = {},
   url          = {https://david.alvarezrosa.com/posts/optimizing-a-lock-free-ring-buffer/},
   urldate      = {2026-10-20},
 }
 
 @online{rosa2026-10,
-  author       = {David Álvarez Rosa},
+  author       = {Rosa, David Álvarez},
   title        = {Optimizing a Spin-Lock},
   date         = {2026-08-27},
-  organization = {},
   url          = {https://david.alvarezrosa.com/posts/optimizing-a-spin-lock/},
   urldate      = {2026-10-20},
+}
+
+@online{hulton-harrop2023,
+  author       = {Hulton-Harrop, Tom},
+  title        = {Reverse Z (and why it's so awesome)},
+  date         = {2023-08-06},
+  howpublished = {\url{https://web.archive.org/web/20240604143009/https://tomhultonharrop.com/mathematics/graphics/2023/08/06/reverse-z.html}},
+  urldate      = {2024-07-10},
+  note         = {Archived on the Wayback Machine, June 4, 2024},
 }
 
 %===============================================================================
@@ -190,10 +168,127 @@
 }
 
 @online{emanuar2023,
-  author       = {Kaze Emanuar},
+  author       = {Emanuar, Kaze},
   title        = {Finding the BEST sine function for Nintendo 64},
   date         = {2023-06-24},
   organization = {YouTube},
   url          = {https://youtu.be/xFKFoGiGlXQ},
   urldate      = {2023-10-29},
+}
+
+%===============================================================================
+% techreports
+%===============================================================================
+
+@techreport{glsl420,
+  author      = {{Khronos Group}},
+  title       = {{The OpenGL Shading Language}},
+  institution = {Khronos Group},
+  type        = {Specification},
+  number      = {4.20},
+  year        = {2011},
+  month       = dec,
+  note        = {Document Revision 11},
+  url         = {https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.20.pdf}
+}
+
+@techreport{gltf20,
+  author      = {{Khronos Group}},
+  title       = {{glTF} 2.0 Specification},
+  institution = {Khronos Group},
+  year        = {2017},
+  url         = {https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html}
+}
+
+@techreport{oneill:pcg2014,
+    title       = "PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for Random Number Generation",
+    author      = "Melissa E. O'Neill",
+    institution = "Harvey Mudd College",
+    address     = "Claremont, CA",
+    number      = "HMC-CS-2014-0905",
+    year        = "2014",
+    month       = Sep,
+    xurl        = "https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf",
+}
+
+@techreport{rfc8259,
+  author      = {Bray, Tim},
+  title       = {{The JavaScript Object Notation (JSON) Data Interchange Format}},
+  institution = {Internet Engineering Task Force},
+  type        = {RFC},
+  number      = {8259},
+  year        = {2017},
+  month       = dec,
+  doi         = {10.17487/RFC8259},
+  url         = {https://www.rfc-editor.org/rfc/rfc8259}
+}
+
+@techreport{szablewski2022,
+  author       = {Dominic Szablewski},
+  title        = {Quite OK Image Format},
+  date         = {2022-01-05},
+  organization = {},
+  url          = {https://qoiformat.org/},
+  urldate      = {2023-12-12},
+}
+
+@techreport{vulkan_spec,
+  author      = {{Khronos Vulkan Working Group}},
+  title       = {{Vulkan} 1.4 Specification},
+  institution = {Khronos Group},
+  year        = {2024},
+  url         = {https://registry.khronos.org/vulkan/specs/latest-ratified/pdf/vkspec.pdf}
+}
+
+%===============================================================================
+% misc
+%===============================================================================
+
+@misc{cargo_book,
+  author       = {{The Rust Project Developers}},
+  title        = {{The Cargo Book}},
+  howpublished = {\url{https://doc.rust-lang.org/cargo/}},
+  note         = {Official cargo documentation}
+}
+
+@misc{easings,
+  author       = {{Sitnik, Andrey  and Solovev, Ivan}},
+  title        = {{Easing Functions Cheat Sheet}},
+  howpublished = {\url{https://easings.net/}},
+  note         = {Interpolation}
+}
+
+@misc{glm,
+  author       = {G-Truc Creation},
+  title        = {{OpenGL Mathematics (GLM)}},
+  howpublished = {\url{https://github.com/g-truc/glm}},
+  note         = {C++ mathematics library for graphics software}
+}
+
+@misc{learnopengl,
+  author       = {Joey de Vries},
+  title        = {{Learn OpenGL}},
+  howpublished = {\url{https://learnopengl.com/}},
+  note         = {Entry tutorial for OpenGL and graphics programming}
+}
+
+@misc{rust_std,
+  author       = {{The Rust Project Developers}},
+  title        = {{The Rust Standard Library}},
+  howpublished = {\url{https://doc.rust-lang.org/std/}},
+  note         = {Rust standard library API documentation}
+}
+
+@misc{sdl2,
+  author       = {{SDL Project}},
+  title        = {{SDL 2.0} Documentation},
+  howpublished = {\url{https://wiki.libsdl.org/SDL2}},
+  note         = {Simple DirectMedia Layer}
+}
+
+@misc{vulkan_tutorial,
+  author       = {Overvoorde, Alexander},
+  title        = {{Vulkan Tutorial}},
+  howpublished = {\url{https://vulkan-tutorial.com/}},
+  note         = {Tutorial for Vulkan}
 }
