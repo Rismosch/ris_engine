@@ -1,4 +1,4 @@
-# Bibliography
+# References
 generated on 2026-12-08 (YYYY-MM-DD)
 1. Michael Abrash. _Michael Abrash's Graphics Programming Black Book, Special Edition_. Coriolis Group Books, 1997
 2. Tomas Akine-Möller et al. _Real-Time Rendering_. 4th ed. CRC Press, 2018

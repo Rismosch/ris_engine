@@ -64,7 +64,7 @@ def run(src_path, dst_path, log_callback=None):
 
     # write header
     md = ""
-    md += "# Bibliography\n"
+    md += "# References\n"
     md += f"generated on {date.today().isoformat()} (YYYY-MM-DD)\n"
 
     # convert entries
@@ -176,8 +176,8 @@ def run(src_path, dst_path, log_callback=None):
 def main():
     script_dir = Path(__file__).resolve().parent
 
-    src_path = script_dir / "bibliography.bib"
-    dst_path = script_dir / "bibliography.md"
+    src_path = script_dir / "references.bib"
+    dst_path = script_dir / "references.md"
     log = lambda msg: print(msg)
 
     run(src_path, dst_path, log)
