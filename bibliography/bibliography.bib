@@ -180,9 +180,21 @@
 % techreports
 %===============================================================================
 
-@techreport{glsl420,
-  author      = {{Khronos Group}},
-  title       = {{The OpenGL Shading Language}},
+@techreport{bray-rfc8259,
+  author      = {Bray, Tim},
+  title       = {The JavaScript Object Notation (JSON) Data Interchange Format},
+  institution = {Internet Engineering Task Force},
+  type        = {RFC},
+  number      = {8259},
+  year        = {2017},
+  month       = dec,
+  doi         = {10.17487/RFC8259},
+  url         = {https://www.rfc-editor.org/rfc/rfc8259}
+}
+
+@techreport{khronos-glsl420,
+  author      = {Khronos Group},
+  title       = {The OpenGL Shading Language},
   institution = {Khronos Group},
   type        = {Specification},
   number      = {4.20},
@@ -192,12 +204,20 @@
   url         = {https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.20.pdf}
 }
 
-@techreport{gltf20,
-  author      = {{Khronos Group}},
-  title       = {{glTF} 2.0 Specification},
+@techreport{khronos-gltf20,
+  author      = {Khronos Group},
+  title       = {glTF 2.0 Specification},
   institution = {Khronos Group},
   year        = {2017},
   url         = {https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html}
+}
+
+@techreport{khronos-vulkan-spec,
+  author      = {Khronos Vulkan Working Group},
+  title       = {Vulkan 1.4 Specification},
+  institution = {Khronos Group},
+  year        = {2024},
+  url         = {https://registry.khronos.org/vulkan/specs/latest-ratified/pdf/vkspec.pdf}
 }
 
 @techreport{oneill:pcg2014,
@@ -208,87 +228,73 @@
     number      = "HMC-CS-2014-0905",
     year        = "2014",
     month       = Sep,
-    xurl        = "https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf",
-}
-
-@techreport{rfc8259,
-  author      = {Bray, Tim},
-  title       = {{The JavaScript Object Notation (JSON) Data Interchange Format}},
-  institution = {Internet Engineering Task Force},
-  type        = {RFC},
-  number      = {8259},
-  year        = {2017},
-  month       = dec,
-  doi         = {10.17487/RFC8259},
-  url         = {https://www.rfc-editor.org/rfc/rfc8259}
-}
-
-@techreport{szablewski2022,
-  author       = {Dominic Szablewski},
-  title        = {Quite OK Image Format},
-  date         = {2022-01-05},
-  organization = {},
-  url          = {https://qoiformat.org/},
-  urldate      = {2023-12-12},
-}
-
-@techreport{vulkan_spec,
-  author      = {{Khronos Vulkan Working Group}},
-  title       = {{Vulkan} 1.4 Specification},
-  institution = {Khronos Group},
-  year        = {2024},
-  url         = {https://registry.khronos.org/vulkan/specs/latest-ratified/pdf/vkspec.pdf}
+    url         = "https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf",
 }
 
 %===============================================================================
 % misc
 %===============================================================================
 
-@misc{cargo_book,
-  author       = {{The Rust Project Developers}},
-  title        = {{The Cargo Book}},
-  howpublished = {\url{https://doc.rust-lang.org/cargo/}},
-  note         = {Official cargo documentation}
-}
-
-@misc{easings,
-  author       = {{Sitnik, Andrey  and Solovev, Ivan}},
-  title        = {{Easing Functions Cheat Sheet}},
-  howpublished = {\url{https://easings.net/}},
-  note         = {Interpolation}
-}
-
 @misc{glm,
   author       = {G-Truc Creation},
-  title        = {{OpenGL Mathematics (GLM)}},
+  title        = {OpenGL Mathematics (GLM)},
   howpublished = {\url{https://github.com/g-truc/glm}},
   note         = {C++ mathematics library for graphics software}
 }
 
-@misc{learnopengl,
-  author       = {Joey de Vries},
-  title        = {{Learn OpenGL}},
-  howpublished = {\url{https://learnopengl.com/}},
-  note         = {Entry tutorial for OpenGL and graphics programming}
+@misc{overvoorde,
+  author       = {Overvoorde, Alexander},
+  title        = {Vulkan Tutorial},
+  howpublished = {\url{https://vulkan-tutorial.com/}},
+  note         = {Tutorial for Vulkan}
 }
 
-@misc{rust_std,
-  author       = {{The Rust Project Developers}},
-  title        = {{The Rust Standard Library}},
+@misc{rust-cargo,
+  author       = {The Rust Project Developers},
+  title        = {The Cargo Book},
+  howpublished = {\url{https://doc.rust-lang.org/cargo/}},
+  note         = {Official cargo documentation}
+}
+
+@misc{rust-reference,
+  author       = {The Rust Project Developers},
+  title        = {The Rust Reference},
+  howpublished = {\url{https://doc.rust-lang.org/reference/}},
+  note         = {Official reference for the Rust programming language}
+}
+
+@misc{rust-std,
+  author       = {The Rust Project Developers},
+  title        = {The Rust Standard Library},
   howpublished = {\url{https://doc.rust-lang.org/std/}},
   note         = {Rust standard library API documentation}
 }
 
 @misc{sdl2,
-  author       = {{SDL Project}},
-  title        = {{SDL 2.0} Documentation},
+  author       = {SDL Project},
+  title        = {SDL 2.0 Documentation},
   howpublished = {\url{https://wiki.libsdl.org/SDL2}},
   note         = {Simple DirectMedia Layer}
 }
 
-@misc{vulkan_tutorial,
-  author       = {Overvoorde, Alexander},
-  title        = {{Vulkan Tutorial}},
-  howpublished = {\url{https://vulkan-tutorial.com/}},
-  note         = {Tutorial for Vulkan}
+@misc{sitnik,
+  author       = {Sitnik, Andrey  and Solovev, Ivan},
+  title        = {Easing Functions Cheat Sheet},
+  howpublished = {\url{https://easings.net/}},
+  note         = {Interpolation}
+}
+
+@misc{szablewski2022,
+  author       = {Szablewski, Dominic},
+  title        = {Quite OK Image Format},
+  date         = {2022-01-05},
+  howpublished = {\url{https://qoiformat.org/}},
+  urldate      = {2023-12-12},
+}
+
+@misc{vries,
+  author       = {Joey de Vries},
+  title        = {Learn OpenGL},
+  howpublished = {\url{https://learnopengl.com/}},
+  note         = {Entry tutorial for OpenGL and graphics programming}
 }

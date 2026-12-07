@@ -115,6 +115,47 @@ def run(src_path, dst_path, log_callback=None):
                 line += f" URL: {url}"
                 line += f" (visited on {url_date.strftime("%d/%m/%Y")})"
             
+            case "techreport":
+                author = get_field(entry, "author")
+                title = get_field(entry, "title")
+                type = get_field(entry, "type")
+                number = get_field(entry, "number")
+                institution = get_field(entry, "institution")
+                year = get_field(entry, "year")
+                url = get_field(entry, "url")
+
+                line += f"{format_authors(author)}."
+                line += f" _{title}_."
+                if type is not None:
+                    line += f" {type}"
+                if number is not None:
+                    line += f" {number}"
+                if type is not None or number is not None:
+                    line += "."
+                line += f" {institution},"
+                line += f" {year}."
+                line += f" URL: {url}"
+            
+            case "misc":
+                author = get_field(entry, "author")
+                title = get_field(entry, "title")
+                howpublished = get_field(entry, "howpublished")
+                url_date = get_field(entry, "urldate")
+                
+                if howpublished.startswith(r"\url"):
+                    source_kind = "URL"
+                    source = howpublished.removeprefix(r"\url{").removesuffix("}")
+                else:
+                    source_kind = "How Published"
+                    source = howpublished
+            
+                line += f"{format_authors(author)}."
+                line += f" _{title}_."
+                line += f" {source_kind}: {source}"
+                if url_date is not None:
+                    url_date = datetime.strptime(url_date, "%Y-%m-%d")
+                    line += f". (visited on {url_date.strftime("%d/%m/%Y")})"
+                
             case _:
                 line += f"WARNING unknown entry type \"{entry.entry_type}\" for {entry.key}. fields:"
                 for field in entry.fields:
@@ -126,7 +167,7 @@ def run(src_path, dst_path, log_callback=None):
     log("write file...")
     with open(dst_path, "w", encoding="utf-8") as file:
         file.write(md)
-    log(f"saved file to \"{dst_path}\"!")
+    log(f"saved file to \"{dst_path}\"")
 
     # done!
     log("done!")
