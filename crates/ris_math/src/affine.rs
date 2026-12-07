@@ -7,7 +7,8 @@ use crate::vector::Vec3;
 // translation
 //==============================================================================
 
-/// returns a translation matrix
+/// returns a matrix, which represents a translation by a vector `t` in 4D 
+/// homogeneous coordinate space
 pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
 
@@ -32,7 +33,8 @@ pub fn get_translation(m: Mat4) -> Vec3 {
 // rotation
 //==============================================================================
 
-/// returns a rotation matrix
+/// returns a matrix, which represents a rotation by a quaternion `r`, which is 
+/// assumed to have unit length
 pub fn rotation(r: Quat) -> Mat3 {
     let Quat(x, y, z, w) = r;
 
@@ -107,7 +109,8 @@ pub fn get_rotation(m: Mat3) -> Quat {
     }
 }
 
-/// returns a rotation matrix, using direction and up
+/// returns a matrix, which represents an orientation, given by the vectors `up` 
+/// and `down`, which are assumed to have unit length
 pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     let m2 = up;
     let right = direction.cross(m2);
@@ -121,7 +124,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 // scale
 //==============================================================================
 
-/// returns a scale matrix
+/// returns a matrix, which represents an scale, given by the vector `s` 
 pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
@@ -229,6 +232,9 @@ pub fn involution(a: Vec3) -> Mat3 {
 // skew
 //==============================================================================
 
+/// returns a matrix, which represents a skew by angle `t` along direction `a` 
+/// based on the projected length along the direction `b`. `a` and `b` are 
+/// assumed to have unit length
 pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
     let Vec3(bx, by, bz) = b;
