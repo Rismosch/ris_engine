@@ -190,3 +190,86 @@ fn should_convert_trs() {
         }
     });
 }
+
+#[test]
+fn should_transform_point() {
+    let seed = Seed::new();
+    println!("seed: {:?}", seed);
+    let rng = Rc::new(RefCell::new(Rng::new(seed)));
+
+    testing::repeat(miri_choose(500_000, 50), move |_| {
+        let mut rng = rng.borrow_mut();
+        let p = rng.next_pos_3();
+
+        let translation = rng.next_pos_3();
+        let rotation = rng.next_rot();
+        let scale = rng.next_pos_3();
+        let t = affine::translation(translation);
+        let r = affine::rotation(rotation);
+        let s = affine::scale(scale);
+
+        let p_ = affine::transform_point(p, t);
+        assert_vec3_feq!(p_, p + translation);
+        let p_ = affine::transform_point(p, r.into());
+        assert_vec3_feq!(p_, rotation.rotate(p));
+        let p_ = affine::transform_point(p, s.into());
+        assert_vec3_feq!(p_, scale * p);
+    });
+}
+
+#[test]
+fn should_transform_direction() {
+    let seed = Seed::new();
+    println!("seed: {:?}", seed);
+    let rng = Rc::new(RefCell::new(Rng::new(seed)));
+
+    testing::repeat(miri_choose(500_000, 50), move |_| {
+        let mut rng = rng.borrow_mut();
+        let d = rng.next_dir_3();
+
+        let translation = rng.next_pos_3();
+        let rotation = rng.next_rot();
+        let scale = rng.next_pos_3();
+        let t = affine::translation(translation);
+        let r = affine::rotation(rotation);
+        let s = affine::scale(scale);
+
+        let d_ = affine::transform_direction(d, t);
+        assert_vec3_feq!(d_, d);
+        let d_ = affine::transform_direction(d, r.into());
+        assert_vec3_feq!(d_, rotation.rotate(d));
+        let d_ = affine::transform_direction(d, s.into());
+        assert_vec3_feq!(d_, scale * d);
+    });
+}
+
+#[test]
+fn should_transform_normal() {
+    let seed = Seed::new();
+    //let seed = Seed(39795540404728848096529779281595066110);
+    println!("seed: {:?}", seed);
+    let rng = Rc::new(RefCell::new(Rng::new(seed)));
+
+    testing::repeat(miri_choose(500_000, 50), move |_| {
+        let mut rng = rng.borrow_mut();
+        let n = rng.next_dir_3();
+
+        let translation = rng.next_pos_3();
+        let rotation = rng.next_rot();
+        let scale = Vec3(
+            rng.next_f32_between(0.1, 10.0),
+            rng.next_f32_between(0.1, 10.0),
+            rng.next_f32_between(0.1, 10.0),
+        );
+        let t = affine::translation(translation);
+        let r = affine::rotation(rotation);
+        let s = affine::scale(scale);
+
+        let n_ = affine::transform_normal(n, t);
+        assert_vec3_feq!(n_, n);
+        let n_ = affine::transform_normal(n, r.into());
+        assert_vec3_feq!(n_, rotation.rotate(n));
+        let n_ = affine::transform_normal(n, s.into());
+        assert_vec3_feq!(n_, s.inverse().unwrap() * n);
+    });
+}

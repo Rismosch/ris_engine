@@ -7,7 +7,7 @@ use crate::vector::Vec3;
 // translation
 //==============================================================================
 
-/// returns a matrix, which represents a translation by a vector `t` in 4D 
+/// returns a matrix, which represents a translation by a vector `t` in 4D
 /// homogeneous coordinate space
 pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
@@ -33,7 +33,7 @@ pub fn get_translation(m: Mat4) -> Vec3 {
 // rotation
 //==============================================================================
 
-/// returns a matrix, which represents a rotation by a quaternion `r`, which is 
+/// returns a matrix, which represents a rotation by a quaternion `r`, which is
 /// assumed to have unit length
 pub fn rotation(r: Quat) -> Mat3 {
     let Quat(x, y, z, w) = r;
@@ -51,7 +51,7 @@ pub fn rotation(r: Quat) -> Mat3 {
     let wy = w * y2;
     let wz = w * z2;
 
-    let mut m = Mat3::default();
+    let mut m = Mat3::init(1.0);
 
     m.0.0 = 1. - (yy + zz);
     m.1.0 = xy - wz;
@@ -109,7 +109,7 @@ pub fn get_rotation(m: Mat3) -> Quat {
     }
 }
 
-/// returns a matrix, which represents an orientation, given by the vectors `up` 
+/// returns a matrix, which represents an orientation, given by the vectors `up`
 /// and `down`, which are assumed to have unit length
 pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     let m2 = up;
@@ -124,7 +124,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 // scale
 //==============================================================================
 
-/// returns a matrix, which represents an scale, given by the vector `s` 
+/// returns a matrix, which represents an scale, given by the vector `s`
 pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
@@ -145,7 +145,7 @@ pub fn get_scale(m: Mat3) -> Vec3 {
     Vec3(x, y, z)
 }
 
-/// returns a scale matrix, which represents a scale by a factor `s` along the 
+/// returns a scale matrix, which represents a scale by a factor `s` along the
 /// vector `a`, which is assumed to have unit length
 pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
@@ -176,7 +176,7 @@ pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
 // reflection
 //==============================================================================
 
-/// returns a reflection matrix, which represents a reflection through the plane 
+/// returns a reflection matrix, which represents a reflection through the plane
 /// perpendicular to vector `a`, which is assumed to have unit length
 pub fn reflection(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
@@ -202,7 +202,7 @@ pub fn reflection(a: Vec3) -> Mat3 {
     m
 }
 
-/// returns an involution matrix, which represents an involution through the 
+/// returns an involution matrix, which represents an involution through the
 /// vector `a`, which is assumed to have unit length
 pub fn involution(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
@@ -232,13 +232,13 @@ pub fn involution(a: Vec3) -> Mat3 {
 // skew
 //==============================================================================
 
-/// returns a matrix, which represents a skew by angle `t` along direction `a` 
-/// based on the projected length along the direction `b`. `a` and `b` are 
+/// returns a matrix, which represents a skew by angle `t` along direction `a`
+/// based on the projected length along the direction `b`. `a` and `b` are
 /// assumed to have unit length
 pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
     let Vec3(bx, by, bz) = b;
-    
+
     let t = f32::tan(t);
     let x = ax * t;
     let y = ay * t;
@@ -280,6 +280,8 @@ pub struct DecomposedTrs {
 
 /// decomposes a trs matrix
 pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
+    let m = m.into();
+
     // compute translation
     let translation = get_translation(m);
 
@@ -337,4 +339,25 @@ pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
         scale,
         skew,
     }
+}
+
+//==============================================================================
+// transformation
+//==============================================================================
+
+/// transforms a point p by matrix m
+pub fn transform_point(p: Vec3, m: Mat4) -> Vec3 {
+    (m * p.point()).into()
+}
+
+/// transforms a direction d by matrix m
+pub fn transform_direction(d: Vec3, m: Mat4) -> Vec3 {
+    (m * d.direction()).into()
+}
+
+/// transforms a surface normal n by matrix m
+pub fn transform_normal(n: Vec3, m: Mat4) -> Vec3 {
+    let h: Mat3 = m.inverse().unwrap_or(Default::default()).transpose().into();
+
+    h * n
 }

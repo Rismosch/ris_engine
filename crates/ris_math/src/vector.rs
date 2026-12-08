@@ -38,6 +38,12 @@ impl Vec2 {
     pub const ONE: Self = Self::init(1.);
 }
 
+impl From<f32> for Vec2 {
+    fn from(value: f32) -> Self {
+        Self::init(value)
+    }
+}
+
 impl From<[f32; 2]> for Vec2 {
     fn from(value: [f32; 2]) -> Self {
         Self(value[0], value[1])
@@ -65,6 +71,12 @@ impl Vec3 {
     pub const DOWN: Self = Self(0., 0., -1.);
 }
 
+impl From<f32> for Vec3 {
+    fn from(value: f32) -> Self {
+        Self::init(value)
+    }
+}
+
 impl From<[f32; 3]> for Vec3 {
     fn from(value: [f32; 3]) -> Self {
         Self(value[0], value[1], value[2])
@@ -77,6 +89,12 @@ impl From<Vec3> for [f32; 3] {
     }
 }
 
+impl From<Vec4> for Vec3 {
+    fn from(value: Vec4) -> Self {
+        Self(value.0, value.1, value.2)
+    }
+}
+
 impl Vec4 {
     pub const fn init(value: f32) -> Self {
         Self(value, value, value, value)
@@ -86,15 +104,21 @@ impl Vec4 {
     pub const ONE: Self = Self::init(1.);
 }
 
-impl From<Mat2> for Vec4 {
-    fn from(value: Mat2) -> Self {
-        Self(value.0.0, value.0.1, value.1.0, value.1.1)
+impl From<f32> for Vec4 {
+    fn from(value: f32) -> Self {
+        Self::init(value)
     }
 }
 
 impl From<[f32; 4]> for Vec4 {
     fn from(value: [f32; 4]) -> Self {
         Self(value[0], value[1], value[2], value[3])
+    }
+}
+
+impl From<Mat2> for Vec4 {
+    fn from(value: Mat2) -> Self {
+        Self(value.0.0, value.0.1, value.1.0, value.1.1)
     }
 }
 
