@@ -19,6 +19,7 @@ pub type AngleAxis = (f32, Vec3);
 impl Quat {
     pub const IDENTITY: Self = Self(0., 0., 0., 1.);
 
+    #[inline]
     pub fn angle_axis(angle: f32, axis: Vec3) -> Self {
         let n = axis.normalize();
         let t = angle * 0.5;
@@ -28,6 +29,7 @@ impl Quat {
         Self(n.0 * im, n.1 * im, n.2 * im, re)
     }
 
+    #[inline]
     pub fn look_at(direction: Vec3, up: Vec3) -> Self {
         let m = affine::look_at(direction, up);
         affine::get_rotation(m)
@@ -35,36 +37,42 @@ impl Quat {
 }
 
 impl Default for Quat {
+    #[inline]
     fn default() -> Self {
         Self::IDENTITY
     }
 }
 
 impl From<[f32; 4]> for Quat {
+    #[inline]
     fn from(value: [f32; 4]) -> Self {
         Quat(value[0], value[1], value[2], value[3])
     }
 }
 
 impl From<Quat> for [f32; 4] {
+    #[inline]
     fn from(value: Quat) -> Self {
         [value.0, value.1, value.2, value.3]
     }
 }
 
 impl From<Vec4> for Quat {
+    #[inline]
     fn from(value: Vec4) -> Self {
         Self(value.0, value.1, value.2, value.3)
     }
 }
 
 impl From<Quat> for Vec4 {
+    #[inline]
     fn from(value: Quat) -> Self {
         Self(value.0, value.1, value.2, value.3)
     }
 }
 
 impl From<AngleAxis> for Quat {
+    #[inline]
     fn from(value: AngleAxis) -> Self {
         let angle = value.0;
         let axis = value.1;
@@ -73,6 +81,7 @@ impl From<AngleAxis> for Quat {
 }
 
 impl From<Quat> for AngleAxis {
+    #[inline]
     fn from(value: Quat) -> Self {
         let mut q = value;
 
@@ -99,66 +108,82 @@ impl From<Quat> for AngleAxis {
 //==============================================================================
 
 impl Quat {
+    #[inline]
     pub fn x(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn y(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn z(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn w(self) -> f32 {
         self.3
     }
 
+    #[inline]
     pub fn i(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn j(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn k(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn re(self) -> f32 {
         self.3
     }
 
+    #[inline]
     pub fn x_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn y_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn z_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 
+    #[inline]
     pub fn w_mut(&mut self) -> &mut f32 {
         &mut self.3
     }
 
+    #[inline]
     pub fn i_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn j_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn k_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 
+    #[inline]
     pub fn re_mut(&mut self) -> &mut f32 {
         &mut self.3
     }
@@ -167,6 +192,7 @@ impl Quat {
 impl std::ops::Index<usize> for Quat {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -181,6 +207,7 @@ impl std::ops::Index<usize> for Quat {
 }
 
 impl std::ops::IndexMut<usize> for Quat {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -200,26 +227,31 @@ impl std::ops::IndexMut<usize> for Quat {
 
 impl Quat {
     // utility
+    #[inline]
     pub fn conjugate(self) -> Self {
         Self(-self.0, -self.1, -self.2, self.3)
     }
 
+    #[inline]
     pub fn normalize(self) -> Self {
         let q_ = Vec4::from(self);
         Quat::from(q_.normalize())
     }
 
+    #[inline]
     pub fn length_squared(self) -> f32 {
         let q_ = Vec4::from(self);
         q_.length_squared()
     }
 
+    #[inline]
     pub fn length(self) -> f32 {
         let q_ = Vec4::from(self);
         q_.length()
     }
 
     // 3d functions
+    #[inline]
     pub fn rotate(self, p: Vec3) -> Vec3 {
         let r = self;
         let r_ = self.conjugate();
@@ -235,6 +267,7 @@ impl Quat {
 impl std::ops::Mul<Quat> for Quat {
     type Output = Self;
 
+    #[inline]
     fn mul(self, rhs: Self) -> Self {
         let Quat(b1, c1, d1, a1) = self;
         let Quat(b2, c2, d2, a2) = rhs;
@@ -249,6 +282,7 @@ impl std::ops::Mul<Quat> for Quat {
 }
 
 impl std::cmp::PartialEq for Quat {
+    #[inline]
     fn eq(&self, other: &Self) -> bool {
         let Quat(x1, y1, z1, w1) = *self;
         let Quat(x2, y2, z2, w2) = *other;
