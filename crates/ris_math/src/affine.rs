@@ -9,6 +9,7 @@ use crate::vector::Vec3;
 
 /// returns a matrix, which represents a translation by a vector `t` in 4D
 /// homogeneous coordinate space
+#[inline]
 pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
 
@@ -21,6 +22,7 @@ pub fn translation(t: Vec3) -> Mat4 {
 }
 
 /// assumes a pure translation matrix to extract a translation vector
+#[inline]
 pub fn get_translation(m: Mat4) -> Vec3 {
     let x = m.3.0;
     let y = m.3.1;
@@ -35,6 +37,7 @@ pub fn get_translation(m: Mat4) -> Vec3 {
 
 /// returns a matrix, which represents a rotation by a quaternion `r`, which is
 /// assumed to have unit length
+#[inline]
 pub fn rotation(r: Quat) -> Mat3 {
     let Quat(x, y, z, w) = r;
 
@@ -69,6 +72,7 @@ pub fn rotation(r: Quat) -> Mat3 {
 }
 
 /// assumes a pure rotation matrix to extract a rotation quaternion
+#[inline]
 pub fn get_rotation(m: Mat3) -> Quat {
     let tr = m.0.0 + m.1.1 + m.2.2;
     if tr > 0.0 {
@@ -111,6 +115,7 @@ pub fn get_rotation(m: Mat3) -> Quat {
 
 /// returns a matrix, which represents an orientation, given by the vectors `up`
 /// and `down`, which are assumed to have unit length
+#[inline]
 pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     let m2 = up;
     let right = direction.cross(m2);
@@ -125,6 +130,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 //==============================================================================
 
 /// returns a matrix, which represents an scale, given by the vector `s`
+#[inline]
 pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
@@ -137,6 +143,7 @@ pub fn scale(s: Vec3) -> Mat3 {
 }
 
 /// assumes a pure scale matrix to extract a scale vector
+#[inline]
 pub fn get_scale(m: Mat3) -> Vec3 {
     let x = m.0.0;
     let y = m.1.1;
@@ -147,6 +154,7 @@ pub fn get_scale(m: Mat3) -> Vec3 {
 
 /// returns a scale matrix, which represents a scale by a factor `s` along the
 /// vector `a`, which is assumed to have unit length
+#[inline]
 pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
 
@@ -178,6 +186,7 @@ pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
 
 /// returns a reflection matrix, which represents a reflection through the plane
 /// perpendicular to vector `a`, which is assumed to have unit length
+#[inline]
 pub fn reflection(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
 
@@ -204,6 +213,7 @@ pub fn reflection(a: Vec3) -> Mat3 {
 
 /// returns an involution matrix, which represents an involution through the
 /// vector `a`, which is assumed to have unit length
+#[inline]
 pub fn involution(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
 
@@ -235,6 +245,7 @@ pub fn involution(a: Vec3) -> Mat3 {
 /// returns a matrix, which represents a skew by angle `t` along direction `a`
 /// based on the projected length along the direction `b`. `a` and `b` are
 /// assumed to have unit length
+#[inline]
 pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
     let Vec3(bx, by, bz) = b;
@@ -263,6 +274,7 @@ pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
 //==============================================================================
 
 /// returns a translation-rotation-scale matrix
+#[inline]
 pub fn trs(t: Vec3, r: Quat, s: Vec3) -> Mat4 {
     let t = translation(t);
     let r = Mat4::from(rotation(r));
@@ -279,6 +291,7 @@ pub struct DecomposedTrs {
 }
 
 /// decomposes a trs matrix
+#[inline]
 pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
     let m = m.into();
 
@@ -346,16 +359,19 @@ pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
 //==============================================================================
 
 /// transforms a point p by matrix m
+#[inline]
 pub fn transform_point(p: Vec3, m: Mat4) -> Vec3 {
     (m * p.point()).into()
 }
 
 /// transforms a direction d by matrix m
+#[inline]
 pub fn transform_direction(d: Vec3, m: Mat4) -> Vec3 {
     (m * d.direction()).into()
 }
 
 /// transforms a surface normal n by matrix m
+#[inline]
 pub fn transform_normal(n: Vec3, m: Mat4) -> Vec3 {
     let h: Mat3 = m.inverse().unwrap_or(Default::default()).transpose().into();
 

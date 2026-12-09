@@ -52,18 +52,21 @@ pub struct Mat4(pub Vec4, pub Vec4, pub Vec4, pub Vec4);
 //==============================================================================
 
 impl Default for Mat2 {
+    #[inline]
     fn default() -> Self {
         Self::IDENTITY
     }
 }
 
 impl Default for Mat3 {
+    #[inline]
     fn default() -> Self {
         Self::IDENTITY
     }
 }
 
 impl Default for Mat4 {
+    #[inline]
     fn default() -> Self {
         Self::IDENTITY
     }
@@ -72,6 +75,7 @@ impl Default for Mat4 {
 impl Mat2 {
     pub const IDENTITY: Self = Self::init(1.0);
 
+    #[inline]
     pub const fn init(value: f32) -> Self {
         Self(Vec2(value, 0.0), Vec2(0.0, value))
     }
@@ -80,6 +84,7 @@ impl Mat2 {
 impl Mat3 {
     pub const IDENTITY: Self = Self::init(1.0);
 
+    #[inline]
     pub const fn init(value: f32) -> Self {
         Self(
             Vec3(value, 0.0, 0.0),
@@ -92,6 +97,7 @@ impl Mat3 {
 impl Mat4 {
     pub const IDENTITY: Self = Self::init(1.0);
 
+    #[inline]
     pub const fn init(value: f32) -> Self {
         Self(
             Vec4(value, 0.0, 0.0, 0.0),
@@ -103,6 +109,7 @@ impl Mat4 {
 }
 
 impl From<Mat2> for Mat3 {
+    #[inline]
     fn from(value: Mat2) -> Self {
         let mut r = Self::init(1.0);
 
@@ -117,6 +124,7 @@ impl From<Mat2> for Mat3 {
 }
 
 impl From<Mat3> for Mat2 {
+    #[inline]
     fn from(value: Mat3) -> Self {
         let mut r = Self::init(1.0);
 
@@ -131,6 +139,7 @@ impl From<Mat3> for Mat2 {
 }
 
 impl From<Mat2> for Mat4 {
+    #[inline]
     fn from(value: Mat2) -> Self {
         let mut r = Self::init(1.0);
 
@@ -145,6 +154,7 @@ impl From<Mat2> for Mat4 {
 }
 
 impl From<Mat4> for Mat2 {
+    #[inline]
     fn from(value: Mat4) -> Self {
         let mut r = Self::init(1.0);
 
@@ -159,6 +169,7 @@ impl From<Mat4> for Mat2 {
 }
 
 impl From<Mat3> for Mat4 {
+    #[inline]
     fn from(value: Mat3) -> Self {
         let mut r = Self::init(1.0);
 
@@ -179,6 +190,7 @@ impl From<Mat3> for Mat4 {
 }
 
 impl From<Mat4> for Mat3 {
+    #[inline]
     fn from(value: Mat4) -> Self {
         let mut r = Self::init(1.0);
 
@@ -205,6 +217,7 @@ impl From<Mat4> for Mat3 {
 impl std::ops::Index<usize> for Mat2 {
     type Output = Vec2;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 2);
 
@@ -217,6 +230,7 @@ impl std::ops::Index<usize> for Mat2 {
 }
 
 impl std::ops::IndexMut<usize> for Mat2 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 2);
 
@@ -231,6 +245,7 @@ impl std::ops::IndexMut<usize> for Mat2 {
 impl std::ops::Index<usize> for Mat2x3 {
     type Output = Vec3;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 2);
 
@@ -243,6 +258,7 @@ impl std::ops::Index<usize> for Mat2x3 {
 }
 
 impl std::ops::IndexMut<usize> for Mat2x3 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 2);
 
@@ -257,6 +273,7 @@ impl std::ops::IndexMut<usize> for Mat2x3 {
 impl std::ops::Index<usize> for Mat2x4 {
     type Output = Vec4;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 2);
 
@@ -269,6 +286,7 @@ impl std::ops::Index<usize> for Mat2x4 {
 }
 
 impl std::ops::IndexMut<usize> for Mat2x4 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 2);
 
@@ -283,6 +301,7 @@ impl std::ops::IndexMut<usize> for Mat2x4 {
 impl std::ops::Index<usize> for Mat3x2 {
     type Output = Vec2;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -296,6 +315,7 @@ impl std::ops::Index<usize> for Mat3x2 {
 }
 
 impl std::ops::IndexMut<usize> for Mat3x2 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -311,6 +331,7 @@ impl std::ops::IndexMut<usize> for Mat3x2 {
 impl std::ops::Index<usize> for Mat3 {
     type Output = Vec3;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -324,6 +345,7 @@ impl std::ops::Index<usize> for Mat3 {
 }
 
 impl std::ops::IndexMut<usize> for Mat3 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -339,6 +361,7 @@ impl std::ops::IndexMut<usize> for Mat3 {
 impl std::ops::Index<usize> for Mat3x4 {
     type Output = Vec4;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -352,6 +375,7 @@ impl std::ops::Index<usize> for Mat3x4 {
 }
 
 impl std::ops::IndexMut<usize> for Mat3x4 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -367,6 +391,7 @@ impl std::ops::IndexMut<usize> for Mat3x4 {
 impl std::ops::Index<usize> for Mat4x2 {
     type Output = Vec2;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -381,6 +406,7 @@ impl std::ops::Index<usize> for Mat4x2 {
 }
 
 impl std::ops::IndexMut<usize> for Mat4x2 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -397,6 +423,7 @@ impl std::ops::IndexMut<usize> for Mat4x2 {
 impl std::ops::Index<usize> for Mat4x3 {
     type Output = Vec3;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -411,6 +438,7 @@ impl std::ops::Index<usize> for Mat4x3 {
 }
 
 impl std::ops::IndexMut<usize> for Mat4x3 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -427,6 +455,7 @@ impl std::ops::IndexMut<usize> for Mat4x3 {
 impl std::ops::Index<usize> for Mat4 {
     type Output = Vec4;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -441,6 +470,7 @@ impl std::ops::Index<usize> for Mat4 {
 }
 
 impl std::ops::IndexMut<usize> for Mat4 {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -461,6 +491,7 @@ impl std::ops::IndexMut<usize> for Mat4 {
 impl std::ops::Mul<Mat2> for Vec2 {
     type Output = Vec2;
 
+    #[inline]
     fn mul(self, rhs: Mat2) -> Self::Output {
         Mat2::mul_col(self, rhs)
     }
@@ -469,6 +500,7 @@ impl std::ops::Mul<Mat2> for Vec2 {
 impl std::ops::Mul<Mat3> for Vec3 {
     type Output = Vec3;
 
+    #[inline]
     fn mul(self, rhs: Mat3) -> Self::Output {
         Mat3::mul_col(self, rhs)
     }
@@ -477,6 +509,7 @@ impl std::ops::Mul<Mat3> for Vec3 {
 impl std::ops::Mul<Mat4> for Vec4 {
     type Output = Vec4;
 
+    #[inline]
     fn mul(self, rhs: Mat4) -> Self::Output {
         Mat4::mul_col(self, rhs)
     }
@@ -485,6 +518,7 @@ impl std::ops::Mul<Mat4> for Vec4 {
 impl std::ops::Mul<Vec2> for Mat2 {
     type Output = Vec2;
 
+    #[inline]
     fn mul(self, rhs: Vec2) -> Self::Output {
         Self::mul_row(self, rhs)
     }
@@ -493,6 +527,7 @@ impl std::ops::Mul<Vec2> for Mat2 {
 impl std::ops::Mul<Vec3> for Mat3 {
     type Output = Vec3;
 
+    #[inline]
     fn mul(self, rhs: Vec3) -> Self::Output {
         Self::mul_row(self, rhs)
     }
@@ -501,6 +536,7 @@ impl std::ops::Mul<Vec3> for Mat3 {
 impl std::ops::Mul<Vec4> for Mat4 {
     type Output = Vec4;
 
+    #[inline]
     fn mul(self, rhs: Vec4) -> Self::Output {
         Self::mul_row(self, rhs)
     }
@@ -509,6 +545,7 @@ impl std::ops::Mul<Vec4> for Mat4 {
 impl std::ops::Mul<Mat2> for Mat2 {
     type Output = Mat2;
 
+    #[inline]
     fn mul(self, rhs: Mat2) -> Self::Output {
         Self::mul_mat(self, rhs)
     }
@@ -517,6 +554,7 @@ impl std::ops::Mul<Mat2> for Mat2 {
 impl std::ops::Mul<Mat3> for Mat3 {
     type Output = Mat3;
 
+    #[inline]
     fn mul(self, rhs: Mat3) -> Self::Output {
         Self::mul_mat(self, rhs)
     }
@@ -525,6 +563,7 @@ impl std::ops::Mul<Mat3> for Mat3 {
 impl std::ops::Mul<Mat4> for Mat4 {
     type Output = Mat4;
 
+    #[inline]
     fn mul(self, rhs: Mat4) -> Self::Output {
         Self::mul_mat(self, rhs)
     }
@@ -538,6 +577,7 @@ impl Mat2 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and
     /// does a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec2, r: Vec2) -> Self {
         let mut r_ = Self::default();
 
@@ -552,6 +592,7 @@ impl Mat2 {
 
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -565,6 +606,7 @@ impl Mat2 {
     }
 
     /// multiply matrix m by row vector v, i.e. m*v
+    #[inline]
     pub fn mul_row(m: Self, v: Vec2) -> Vec2 {
         let mut u = Vec2::default();
 
@@ -575,6 +617,7 @@ impl Mat2 {
     }
 
     /// multiply matrix m by column vector v, i.e. v*m
+    #[inline]
     pub fn mul_col(v: Vec2, m: Self) -> Vec2 {
         let mut u = Vec2::default();
 
@@ -585,6 +628,7 @@ impl Mat2 {
     }
 
     /// multiply matrix m by matrix n, i.e m*n
+    #[inline]
     fn mul_mat(m: Self, n: Self) -> Self {
         let mut r = Mat2::default();
 
@@ -601,6 +645,7 @@ impl Mat2 {
 impl Mat2x3 {
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -619,6 +664,7 @@ impl Mat2x3 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec3, r: Vec2) -> Self {
         let mut r_ = Self::default();
 
@@ -639,6 +685,7 @@ impl Mat2x4 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec4, r: Vec2) -> Self {
         let mut r_ = Self::default();
 
@@ -659,6 +706,7 @@ impl Mat2x4 {
 
     /// multiply matrix x by y rhs component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -682,6 +730,7 @@ impl Mat3x2 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec2, r: Vec3) -> Self {
         let mut r_ = Self::default();
 
@@ -698,6 +747,7 @@ impl Mat3x2 {
 
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -717,6 +767,7 @@ impl Mat3 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec3, r: Vec3) -> Self {
         let mut r_ = Self::default();
 
@@ -737,6 +788,7 @@ impl Mat3 {
 
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -756,6 +808,7 @@ impl Mat3 {
     }
 
     /// multiply matrix m by row vector v, i.e. m*v
+    #[inline]
     pub fn mul_row(m: Self, v: Vec3) -> Vec3 {
         let mut u = Vec3::default();
 
@@ -767,6 +820,7 @@ impl Mat3 {
     }
 
     /// multiply matrix m by column vector v, i.e. v*m
+    #[inline]
     pub fn mul_col(v: Vec3, m: Self) -> Vec3 {
         let mut u = Vec3::default();
 
@@ -778,6 +832,7 @@ impl Mat3 {
     }
 
     /// multiply matrix m by matrix n, i.e m*n
+    #[inline]
     pub fn mul_mat(m: Self, n: Self) -> Self {
         let mut r = Mat3::default();
 
@@ -800,6 +855,7 @@ impl Mat3 {
 impl Mat3x4 {
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -825,6 +881,7 @@ impl Mat3x4 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec4, r: Vec3) -> Self {
         let mut r_ = Self::default();
 
@@ -852,6 +909,7 @@ impl Mat4x2 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec2, r: Vec4) -> Self {
         let mut r_ = Self::default();
 
@@ -870,6 +928,7 @@ impl Mat4x2 {
 
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -891,6 +950,7 @@ impl Mat4x3 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c * r
+    #[inline]
     pub fn outer_product(c: Vec3, r: Vec4) -> Self {
         let mut r_ = Self::default();
 
@@ -914,6 +974,7 @@ impl Mat4x3 {
 
     /// multiply matrix self by matrix rhs component-wise. i.e., result.i.j is
     /// the scalar product of self.i.j and rhs.i.j
+    #[inline]
     pub fn mul_comp(self, rhs: Self) -> Self {
         let x = self;
         let y = rhs;
@@ -942,6 +1003,7 @@ impl Mat4 {
     /// treats the first parameter c as a column vector (matrix with one column)
     /// and the second parameter r as a row vector (matrix with one row) and does
     /// a linear algebraic matrix multiply c*r
+    #[inline]
     pub fn outer_product(c: Vec4, r: Vec4) -> Self {
         let mut r_ = Self::default();
 
@@ -970,6 +1032,7 @@ impl Mat4 {
 
     /// multiply matrix x by matrix y component-wise. i.e., result.i.j is the
     /// scalar product of x.i.j and y.i.j
+    #[inline]
     pub fn mul_comp(x: Self, y: Self) -> Self {
         let mut r = Self::default();
 
@@ -997,6 +1060,7 @@ impl Mat4 {
     }
 
     /// multiply matrix m by row vector v, i.e. m*v
+    #[inline]
     pub fn mul_row(m: Self, v: Vec4) -> Vec4 {
         let mut u = Vec4::default();
 
@@ -1009,6 +1073,7 @@ impl Mat4 {
     }
 
     /// multiply matrix m by column vector v, i.e. v*m
+    #[inline]
     pub fn mul_col(v: Vec4, m: Self) -> Vec4 {
         let mut u = Vec4::default();
 
@@ -1021,6 +1086,7 @@ impl Mat4 {
     }
 
     /// multiply matrix m by matrix n, i.e m*n
+    #[inline]
     pub fn mul_mat(m: Self, n: Self) -> Self {
         let mut r = Mat4::default();
 
@@ -1054,6 +1120,7 @@ impl Mat4 {
 
 impl Mat2 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Self {
         let mut r = Self::default();
 
@@ -1067,12 +1134,14 @@ impl Mat2 {
     }
 
     /// returns the determinant of self
+    #[inline]
     pub fn determinant(self) -> f32 {
         let Mat2(Vec2(a, b), Vec2(c, d)) = self;
         a * d - b * c
     }
 
     /// returns a matrix that is the inverse of self
+    #[inline]
     pub fn inverse(self) -> Option<Self> {
         let det = self.determinant();
         if det < MIN_NORM {
@@ -1094,6 +1163,7 @@ impl Mat2 {
 
 impl Mat2x3 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat3x2 {
         let mut r = Mat3x2::default();
 
@@ -1111,6 +1181,7 @@ impl Mat2x3 {
 
 impl Mat2x4 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat4x2 {
         let mut r = Mat4x2::default();
 
@@ -1130,6 +1201,7 @@ impl Mat2x4 {
 
 impl Mat3x2 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat2x3 {
         let mut r = Mat2x3::default();
 
@@ -1148,6 +1220,7 @@ impl Mat3x2 {
 
 impl Mat3 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Self {
         let mut r = Self::default();
 
@@ -1167,6 +1240,7 @@ impl Mat3 {
     }
 
     /// returns the determinant of self
+    #[inline]
     pub fn determinant(self) -> f32 {
         let Mat3(Vec3(a, b, c), Vec3(d, e, f), Vec3(g, h, i)) = self;
         let ma = Mat2(Vec2(e, f), Vec2(h, i));
@@ -1177,6 +1251,7 @@ impl Mat3 {
     }
 
     /// returns a matrix that is the inverse of self
+    #[inline]
     pub fn inverse(self) -> Option<Self> {
         let a = self.0;
         let b = self.1;
@@ -1201,6 +1276,7 @@ impl Mat3 {
 
 impl Mat3x4 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat4x3 {
         let mut r = Mat4x3::default();
 
@@ -1225,6 +1301,7 @@ impl Mat3x4 {
 
 impl Mat4x2 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat2x4 {
         let mut r = Mat2x4::default();
 
@@ -1246,6 +1323,7 @@ impl Mat4x2 {
 
 impl Mat4x3 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Mat3x4 {
         let mut r = Mat3x4::default();
 
@@ -1271,6 +1349,7 @@ impl Mat4x3 {
 
 impl Mat4 {
     /// returns a matrix that is the transpose of self
+    #[inline]
     pub fn transpose(self) -> Self {
         let mut r = Self::default();
 
@@ -1298,6 +1377,7 @@ impl Mat4 {
     }
 
     /// returns the determinant of self
+    #[inline]
     pub fn determinant(self) -> f32 {
         let Mat4(Vec4(a, b, c, d), Vec4(e, f, g, h), Vec4(i, j, k, l), Vec4(m, n, o, p)) = self;
         let ma = Mat3(Vec3(f, g, h), Vec3(j, k, l), Vec3(n, o, p));
@@ -1309,6 +1389,7 @@ impl Mat4 {
     }
 
     /// returns a matrix that is the inverse of self
+    #[inline]
     pub fn inverse(self) -> Option<Self> {
         let a = Vec3(self.0.0, self.1.0, self.2.0);
         let b = Vec3(self.0.1, self.1.1, self.2.1);

@@ -17,6 +17,7 @@ ris_error::declare_simple_error!(InvalidHex, "invalid hex");
 //==============================================================================
 
 pub trait Color<const N: usize>: std::fmt::Debug + Default + Clone + Copy {
+    #[inline]
     fn try_from_f32(v: impl IntoIterator<Item = f32>) -> Result<Self, NotEnoughElements>
     where
         Self: Sized,
@@ -39,26 +40,31 @@ pub trait Color<const N: usize>: std::fmt::Debug + Default + Clone + Copy {
 }
 
 pub trait Color3: Color<3> {
+    #[inline]
     fn from_vec3(v: Vec3) -> Self {
         Self::from_f32(v.into())
     }
 
+    #[inline]
     fn to_vec3(self) -> Vec3 {
         self.to_f32().into()
     }
 }
 
 pub trait Color4: Color<4> {
+    #[inline]
     fn from_vec3(v: Vec4) -> Self {
         Self::from_f32(v.into())
     }
 
+    #[inline]
     fn to_vec4(self) -> Vec4 {
         self.to_f32().into()
     }
 }
 
 pub trait ByteColor<const N: usize>: Color<N> {
+    #[inline]
     fn from_u8(v: [u8; N]) -> Self {
         let mut channels = [0.0; N];
         for (i, value) in v.into_iter().enumerate() {
@@ -68,6 +74,7 @@ pub trait ByteColor<const N: usize>: Color<N> {
         Self::from_f32(channels)
     }
 
+    #[inline]
     fn to_u8(self) -> [u8; N] {
         let channels = self.to_f32();
         let mut bytes = [0u8; N];
@@ -79,6 +86,7 @@ pub trait ByteColor<const N: usize>: Color<N> {
         bytes
     }
 
+    #[inline]
     fn from_hex(hex: impl AsRef<str>) -> Result<Self, InvalidHex> {
         let hex = hex.as_ref();
         let offset = if hex.starts_with('#') { 1 } else { 0 };
@@ -99,6 +107,7 @@ pub trait ByteColor<const N: usize>: Color<N> {
         Ok(Self::from_u8(channels))
     }
 
+    #[inline]
     fn to_hex(self) -> String {
         let mut hex = "#".to_string();
         for byte in self.to_u8() {
@@ -182,6 +191,7 @@ impl Rgb {
 //==============================================================================
 
 impl From<Rgb> for OkLab {
+    #[inline]
     fn from(value: Rgb) -> Self {
         let c = value;
 
@@ -202,6 +212,7 @@ impl From<Rgb> for OkLab {
 }
 
 impl From<OkLab> for Rgb {
+    #[inline]
     fn from(value: OkLab) -> Self {
         let c = value;
 
@@ -222,6 +233,7 @@ impl From<OkLab> for Rgb {
 }
 
 impl From<OkLch> for OkLab {
+    #[inline]
     fn from(value: OkLch) -> Self {
         let l = value.0;
         let a = value.1 * f32::cos(value.2);
@@ -232,6 +244,7 @@ impl From<OkLch> for OkLab {
 }
 
 impl From<OkLab> for OkLch {
+    #[inline]
     fn from(value: OkLab) -> Self {
         let l = value.0;
         let c = f32::sqrt(value.1 * value.1 + value.2 * value.2);
@@ -242,18 +255,21 @@ impl From<OkLab> for OkLch {
 }
 
 impl From<Rgb> for OkLch {
+    #[inline]
     fn from(value: Rgb) -> Self {
         OkLch::from(OkLab::from(value))
     }
 }
 
 impl From<OkLch> for Rgb {
+    #[inline]
     fn from(value: OkLch) -> Self {
         Rgb::from(OkLab::from(value))
     }
 }
 
 impl From<Rgba> for OkLaba {
+    #[inline]
     fn from(value: Rgba) -> Self {
         let OkLab(l, a, b) = OkLab::from(value.without_alpha());
         Self(l, a, b, value.alpha())
@@ -261,6 +277,7 @@ impl From<Rgba> for OkLaba {
 }
 
 impl From<OkLaba> for Rgba {
+    #[inline]
     fn from(value: OkLaba) -> Self {
         let Rgb(r, g, b) = Rgb::from(value.without_alpha());
         Self(r, g, b, value.alpha())
@@ -268,6 +285,7 @@ impl From<OkLaba> for Rgba {
 }
 
 impl From<OkLcha> for OkLaba {
+    #[inline]
     fn from(value: OkLcha) -> Self {
         let OkLab(l, a, b) = OkLab::from(value.without_alpha());
         Self(l, a, b, value.alpha())
@@ -275,6 +293,7 @@ impl From<OkLcha> for OkLaba {
 }
 
 impl From<OkLaba> for OkLcha {
+    #[inline]
     fn from(value: OkLaba) -> Self {
         let OkLch(l, c, h) = OkLch::from(value.without_alpha());
         Self(l, c, h, value.alpha())
@@ -282,6 +301,7 @@ impl From<OkLaba> for OkLcha {
 }
 
 impl From<Rgba> for OkLcha {
+    #[inline]
     fn from(value: Rgba) -> Self {
         let OkLch(l, c, h) = OkLch::from(value.without_alpha());
         Self(l, c, h, value.alpha())
@@ -289,6 +309,7 @@ impl From<Rgba> for OkLcha {
 }
 
 impl From<OkLcha> for Rgba {
+    #[inline]
     fn from(value: OkLcha) -> Self {
         let Rgb(r, g, b) = Rgb::from(value.without_alpha());
         Self(r, g, b, value.alpha())
@@ -300,180 +321,222 @@ impl From<OkLcha> for Rgba {
 //==============================================================================
 
 impl Rgb {
+    #[inline]
     pub fn r(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn g(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn b(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn r_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn g_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn b_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 }
 
 impl OkLab {
+    #[inline]
     pub fn l(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn a(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn b(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn l_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn a_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn b_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 }
 
 impl OkLch {
+    #[inline]
     pub fn l(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn c(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn h(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn l_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn c_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn h_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 }
 
 impl Rgba {
+    #[inline]
     pub fn r(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn g(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn b(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn alpha(self) -> f32 {
         self.3
     }
 
+    #[inline]
     pub fn r_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn g_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn b_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 
+    #[inline]
     pub fn alpha_mut(&mut self) -> &mut f32 {
         &mut self.3
     }
 }
 
 impl OkLaba {
+    #[inline]
     pub fn l(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn a(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn b(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn alpha(self) -> f32 {
         self.3
     }
 
+    #[inline]
     pub fn l_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn a_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn b_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 
+    #[inline]
     pub fn alpha_mut(&mut self) -> &mut f32 {
         &mut self.3
     }
 }
 
 impl OkLcha {
+    #[inline]
     pub fn l(self) -> f32 {
         self.0
     }
 
+    #[inline]
     pub fn c(self) -> f32 {
         self.1
     }
 
+    #[inline]
     pub fn h(self) -> f32 {
         self.2
     }
 
+    #[inline]
     pub fn alpha(self) -> f32 {
         self.3
     }
 
+    #[inline]
     pub fn l_mut(&mut self) -> &mut f32 {
         &mut self.0
     }
 
+    #[inline]
     pub fn c_mut(&mut self) -> &mut f32 {
         &mut self.1
     }
 
+    #[inline]
     pub fn h_mut(&mut self) -> &mut f32 {
         &mut self.2
     }
 
+    #[inline]
     pub fn alpha_mut(&mut self) -> &mut f32 {
         &mut self.3
     }
@@ -482,6 +545,7 @@ impl OkLcha {
 impl std::ops::Index<usize> for Rgb {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -495,6 +559,7 @@ impl std::ops::Index<usize> for Rgb {
 }
 
 impl std::ops::IndexMut<usize> for Rgb {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -510,6 +575,7 @@ impl std::ops::IndexMut<usize> for Rgb {
 impl std::ops::Index<usize> for OkLab {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -523,6 +589,7 @@ impl std::ops::Index<usize> for OkLab {
 }
 
 impl std::ops::IndexMut<usize> for OkLab {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -538,6 +605,7 @@ impl std::ops::IndexMut<usize> for OkLab {
 impl std::ops::Index<usize> for OkLch {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 3);
 
@@ -551,6 +619,7 @@ impl std::ops::Index<usize> for OkLch {
 }
 
 impl std::ops::IndexMut<usize> for OkLch {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 3);
 
@@ -566,6 +635,7 @@ impl std::ops::IndexMut<usize> for OkLch {
 impl std::ops::Index<usize> for Rgba {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -580,6 +650,7 @@ impl std::ops::Index<usize> for Rgba {
 }
 
 impl std::ops::IndexMut<usize> for Rgba {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -596,6 +667,7 @@ impl std::ops::IndexMut<usize> for Rgba {
 impl std::ops::Index<usize> for OkLaba {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -610,6 +682,7 @@ impl std::ops::Index<usize> for OkLaba {
 }
 
 impl std::ops::IndexMut<usize> for OkLaba {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -626,6 +699,7 @@ impl std::ops::IndexMut<usize> for OkLaba {
 impl std::ops::Index<usize> for OkLcha {
     type Output = f32;
 
+    #[inline]
     fn index(&self, index: usize) -> &Self::Output {
         debug_assert!(index < 4);
 
@@ -640,6 +714,7 @@ impl std::ops::Index<usize> for OkLcha {
 }
 
 impl std::ops::IndexMut<usize> for OkLcha {
+    #[inline]
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
         debug_assert!(index < 4);
 
@@ -658,36 +733,42 @@ impl std::ops::IndexMut<usize> for OkLcha {
 //==============================================================================
 
 impl Rgb {
+    #[inline]
     pub fn with_alpha(self, alpha: f32) -> Rgba {
         Rgba(self.0, self.1, self.2, alpha)
     }
 }
 
 impl OkLab {
+    #[inline]
     pub fn with_alpha(self, alpha: f32) -> OkLaba {
         OkLaba(self.0, self.1, self.2, alpha)
     }
 }
 
 impl OkLch {
+    #[inline]
     pub fn with_alpha(self, alpha: f32) -> OkLcha {
         OkLcha(self.0, self.1, self.2, alpha)
     }
 }
 
 impl Rgba {
+    #[inline]
     pub fn without_alpha(self) -> Rgb {
         Rgb(self.0, self.1, self.2)
     }
 }
 
 impl OkLaba {
+    #[inline]
     pub fn without_alpha(self) -> OkLab {
         OkLab(self.0, self.1, self.2)
     }
 }
 
 impl OkLcha {
+    #[inline]
     pub fn without_alpha(self) -> OkLch {
         OkLch(self.0, self.1, self.2)
     }
@@ -698,60 +779,72 @@ impl OkLcha {
 //==============================================================================
 
 impl Color<3> for Rgb {
+    #[inline]
     fn from_f32(values: [f32; 3]) -> Self {
         Self(values[0], values[1], values[2])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 3] {
         [self.0, self.1, self.2]
     }
 }
 
 impl Color<3> for OkLab {
+    #[inline]
     fn from_f32(values: [f32; 3]) -> Self {
         Self(values[0], values[1], values[2])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 3] {
         [self.0, self.1, self.2]
     }
 }
 
 impl Color<3> for OkLch {
+    #[inline]
     fn from_f32(values: [f32; 3]) -> Self {
         Self(values[0], values[1], values[2])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 3] {
         [self.0, self.1, self.2]
     }
 }
 
 impl Color<4> for Rgba {
+    #[inline]
     fn from_f32(values: [f32; 4]) -> Self {
         Self(values[0], values[1], values[2], values[3])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 4] {
         [self.0, self.1, self.2, self.3]
     }
 }
 
 impl Color<4> for OkLaba {
+    #[inline]
     fn from_f32(values: [f32; 4]) -> Self {
         Self(values[0], values[1], values[2], values[3])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 4] {
         [self.0, self.1, self.2, self.3]
     }
 }
 
 impl Color<4> for OkLcha {
+    #[inline]
     fn from_f32(values: [f32; 4]) -> Self {
         Self(values[0], values[1], values[2], values[3])
     }
 
+    #[inline]
     fn to_f32(self) -> [f32; 4] {
         [self.0, self.1, self.2, self.3]
     }
@@ -775,6 +868,7 @@ impl ByteColor<4> for Rgba {}
 pub struct Gradient<T: Color<N>, const N: usize>(Vec<T>);
 
 impl<T: Color<N>, const N: usize> Gradient<T, N> {
+    #[inline]
     pub fn try_from(value: impl IntoIterator<Item = T>) -> Result<Self, NotEnoughElements> {
         let colors = value.into_iter().collect::<Vec<_>>();
         if colors.is_empty() {
@@ -784,6 +878,7 @@ impl<T: Color<N>, const N: usize> Gradient<T, N> {
         }
     }
 
+    #[inline]
     pub fn sample(&self, x: f32) -> T {
         if self.0.len() == 1 {
             return self.0[0];

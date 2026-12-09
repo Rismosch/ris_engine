@@ -1,11 +1,13 @@
 use std::f32::consts::PI;
 
 // returns 1.0 if x = true, otherwise it returns 0.0
+#[inline]
 pub fn bool_to_f32(x: bool) -> f32 {
     x as usize as f32
 }
 
 /// returns x if a = true, and y is a = false. useful for branchless programming
+#[inline]
 pub fn choose(a: bool, x: f32, y: f32) -> f32 {
     crate::common::mix(y, x, bool_to_f32(a))
 }
@@ -19,6 +21,7 @@ pub fn choose(a: bool, x: f32, y: f32) -> f32 {
 /// # Panics
 ///
 /// panics if angle < 0 or angle > 2 * PI
+#[inline]
 pub fn sincos(angle: f32) -> (f32, f32) {
     debug_assert!(angle >= 0.);
     debug_assert!(angle <= 2. * PI);
@@ -36,6 +39,7 @@ pub fn sincos(angle: f32) -> (f32, f32) {
 }
 
 /// returns (pi^2 - 4x^2) / (pi^2 + x^2). used by fast_sincos
+#[inline]
 pub fn bhaskara(x: f32) -> f32 {
     let pi2 = PI * PI;
     let xx = x * x;
@@ -48,10 +52,12 @@ const SCALE_UP: f32 = 0x00800000 as f32;
 const SCALE_DOWN: f32 = 1.0 / SCALE_UP;
 
 /// uses the bytes of x to initialize an i32. used by fast functions
+#[inline]
 pub fn as_int(x: f32) -> i32 {
     i32::from_ne_bytes(x.to_ne_bytes())
 }
 /// uses the bytes of x to initialize an f32. used by fast functions
+#[inline]
 pub fn as_float(x: i32) -> f32 {
     f32::from_ne_bytes(x.to_ne_bytes())
 }
@@ -60,6 +66,7 @@ pub fn as_float(x: i32) -> f32 {
 /// returns abs(x)
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=201>
+#[inline]
 pub fn abs(x: f32) -> f32 {
     as_float(as_int(x) & 0x7FFF_FFFF)
 }
@@ -69,6 +76,7 @@ pub fn abs(x: f32) -> f32 {
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=201>
 ///
+#[inline]
 pub fn neg(x: f32) -> f32 {
     as_float(as_int(x) ^ 0x8000_0000u32 as i32)
 }
@@ -83,6 +91,7 @@ pub fn neg(x: f32) -> f32 {
 /// # Panics
 ///
 /// panics if x <= 0
+#[inline]
 pub fn log2(x: f32) -> f32 {
     debug_assert!(x > 0.);
     (as_int(x) - ONE_AS_INT) as f32 * SCALE_DOWN
@@ -93,6 +102,7 @@ pub fn log2(x: f32) -> f32 {
 /// very accurate for integers and negative floats, very inaccurate otherwise
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=474>
+#[inline]
 pub fn exp2(x: f32) -> f32 {
     as_float(((x * SCALE_UP) as i32).wrapping_add(ONE_AS_INT))
 }
@@ -103,6 +113,7 @@ pub fn exp2(x: f32) -> f32 {
 /// decently accurate when both x and y are near positive 0, **very** innacurate otherwise.
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=518>
+#[inline]
 pub fn pow(x: f32, y: f32) -> f32 {
     as_float(((y * (as_int(x).wrapping_sub(ONE_AS_INT)) as f32) as i32).wrapping_add(ONE_AS_INT))
 }
@@ -120,6 +131,7 @@ pub fn pow(x: f32, y: f32) -> f32 {
 /// # Panics
 ///
 /// panics if x < 0
+#[inline]
 pub fn sqrt(x: f32) -> f32 {
     debug_assert!(x >= 0.);
 
@@ -141,6 +153,7 @@ pub fn sqrt(x: f32) -> f32 {
 /// # Panics
 ///
 /// panics if x < 0
+#[inline]
 pub fn inversesqrt(mut x: f32) -> f32 {
     debug_assert!(x >= 0.);
 

@@ -17,6 +17,7 @@ pub struct Camera {
 }
 
 impl Default for Camera {
+    #[inline]
     fn default() -> Self {
         Self {
             position: Default::default(),
@@ -30,6 +31,7 @@ impl Default for Camera {
 }
 
 impl Camera {
+    #[inline]
     pub fn view_matrix(&self) -> Mat4 {
         // my coordinate system is
         //  x => right
@@ -54,6 +56,7 @@ impl Camera {
         rotation_mat * translation_mat
     }
 
+    #[inline]
     pub fn projection_matrix(&self) -> Mat4 {
         let n = self.near;
         let f = self.far;
