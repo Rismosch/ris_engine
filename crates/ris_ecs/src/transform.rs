@@ -10,10 +10,10 @@ use crate::ecs::Object;
 
 ris_error::declare_simple_error!(
     CircularHierarchy,
-    "operation would cause a circular hierarchy"
+    "operation would cause a circular hierarchy",
 );
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Transform {
     // identification
     name: Sid,

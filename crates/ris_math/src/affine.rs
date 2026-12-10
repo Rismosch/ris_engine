@@ -1,3 +1,4 @@
+use crate::geometry::Plane;
 use crate::matrix::Mat3;
 use crate::matrix::Mat4;
 use crate::quaternion::Quat;
@@ -7,7 +8,7 @@ use crate::vector::Vec3;
 // translation
 //==============================================================================
 
-/// returns a matrix, which represents a translation by a vector `t` in 4D
+/// returns a matrix, which represents a translation by a vector t in 4D
 /// homogeneous coordinate space
 #[inline]
 pub fn translation(t: Vec3) -> Mat4 {
@@ -35,7 +36,7 @@ pub fn get_translation(m: Mat4) -> Vec3 {
 // rotation
 //==============================================================================
 
-/// returns a matrix, which represents a rotation by a quaternion `r`, which is
+/// returns a matrix, which represents a rotation by a quaternion r, which is
 /// assumed to have unit length
 #[inline]
 pub fn rotation(r: Quat) -> Mat3 {
@@ -113,8 +114,8 @@ pub fn get_rotation(m: Mat3) -> Quat {
     }
 }
 
-/// returns a matrix, which represents an orientation, given by the vectors `up`
-/// and `down`, which are assumed to have unit length
+/// returns a matrix, which represents an orientation, given by the vectors up
+/// and down, which are assumed to have unit length
 #[inline]
 pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
     let m2 = up;
@@ -129,7 +130,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 // scale
 //==============================================================================
 
-/// returns a matrix, which represents an scale, given by the vector `s`
+/// returns a matrix, which represents an scale, given by the vector s
 #[inline]
 pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
@@ -152,8 +153,8 @@ pub fn get_scale(m: Mat3) -> Vec3 {
     Vec3(x, y, z)
 }
 
-/// returns a scale matrix, which represents a scale by a factor `s` along the
-/// vector `a`, which is assumed to have unit length
+/// returns a scale matrix, which represents a scale by a factor s along the
+/// vector a, which is assumed to have unit length
 #[inline]
 pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
@@ -185,9 +186,9 @@ pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
 //==============================================================================
 
 /// returns a reflection matrix, which represents a reflection through the plane
-/// perpendicular to vector `a`, which is assumed to have unit length
+/// perpendicular to vector a, which is assumed to have unit length
 #[inline]
-pub fn reflection(a: Vec3) -> Mat3 {
+pub fn reflection_vector(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
 
     let x = ax * -2.0;
@@ -212,7 +213,7 @@ pub fn reflection(a: Vec3) -> Mat3 {
 }
 
 /// returns an involution matrix, which represents an involution through the
-/// vector `a`, which is assumed to have unit length
+/// vector a, which is assumed to have unit length
 #[inline]
 pub fn involution(a: Vec3) -> Mat3 {
     let Vec3(ax, ay, az) = a;
@@ -238,12 +239,42 @@ pub fn involution(a: Vec3) -> Mat3 {
     m
 }
 
+/// returns a reflection matrix, which represents a reflection through the plane
+/// f, which is assumed to have unit length
+#[inline]
+pub fn reflection_plane(f: Plane) -> Mat4 {
+    let Plane { n: Vec3(fx, fy, fz), d: fw } = f;
+
+    let x = fx * -2.0;
+    let y = fy * -2.0;
+    let z = fz * -2.0;
+    let nxny = x * fy;
+    let nxnz = x * fz;
+    let nynz = y * fz;
+
+    let mut m = Mat4::init(1.0);
+    m.0.0 = x * fx + 1.0;
+    m.0.1 = nxny;
+    m.0.2 = nxnz;
+    m.0.3 = x * fw;
+    m.1.0 = nxny;
+    m.1.1 = y * fy + 1.0;
+    m.1.2 = nynz;
+    m.1.3 = y * fw;
+    m.2.0 = nxnz;
+    m.2.1 = nynz;
+    m.2.2 = z * fz + 1.0;
+    m.2.3 = z * fw;
+
+    m
+}
+
 //==============================================================================
 // skew
 //==============================================================================
 
-/// returns a matrix, which represents a skew by angle `t` along direction `a`
-/// based on the projected length along the direction `b`. `a` and `b` are
+/// returns a matrix, which represents a skew by angle t along direction a
+/// based on the projected length along the direction b. a and b are
 /// assumed to have unit length
 #[inline]
 pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
@@ -373,7 +404,24 @@ pub fn transform_direction(d: Vec3, m: Mat4) -> Vec3 {
 /// transforms a surface normal n by matrix m
 #[inline]
 pub fn transform_normal(n: Vec3, m: Mat4) -> Vec3 {
-    let h: Mat3 = m.inverse().unwrap_or(Default::default()).transpose().into();
+    let h: Mat3 = m.inverse().transpose().into();
 
     h * n
+}
+
+/// transforms a plane f by matrix m
+#[inline]
+pub fn transform_plane(f: Plane, m: Mat4) -> Plane {
+    let Plane { n: Vec3(fx, fy, fz), d: fw } = f;
+    let h = m.inverse().transpose();
+
+    let x = fx * h.0.0 + fy * h.1.0 + fz * h.2.0;
+    let y = fx * h.0.1 + fy * h.1.1 + fz * h.2.1;
+    let z = fx * h.0.2 + fy * h.1.2 + fz * h.2.2;
+    let w = fx * h.0.3 + fy * h.1.3 + fz * h.2.3 + fw;
+
+    Plane {
+        n: Vec3(x, y, z),
+        d: w,
+    }
 }

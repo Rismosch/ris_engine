@@ -16,11 +16,11 @@ pub fn choose(a: bool, x: f32, y: f32) -> f32 {
 ///
 /// max error: ~ 0.00202
 ///
-/// inspired by Kaze Emanuar: <https://youtu.be/xFKFoGiGlXQ?t=680>
+/// adapted from Kaze Emanuar: <https://youtu.be/xFKFoGiGlXQ?t=680>
 ///
 /// # Panics
 ///
-/// panics if angle < 0 or angle > 2 * PI
+/// panics if angle < 0 OR angle > 2 * PI
 #[inline]
 pub fn sincos(angle: f32) -> (f32, f32) {
     debug_assert!(angle >= 0.);
@@ -62,20 +62,20 @@ pub fn as_float(x: i32) -> f32 {
     f32::from_ne_bytes(x.to_ne_bytes())
 }
 
-#[deprecated(note = "benchmarking proved bitmagic is not faster than std")]
 /// returns abs(x)
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=201>
+#[deprecated(note = "benchmarking proved bitmagic is not faster than std")]
 #[inline]
 pub fn abs(x: f32) -> f32 {
     as_float(as_int(x) & 0x7FFF_FFFF)
 }
 
-#[deprecated(note = "benchmarking proved bitmagic is not faster than std")]
 /// returns -x
 ///
 /// inspired by Creel: <https://youtu.be/ReTetN51r7A?t=201>
 ///
+#[deprecated(note = "benchmarking proved bitmagic is not faster than std")]
 #[inline]
 pub fn neg(x: f32) -> f32 {
     as_float(as_int(x) ^ 0x8000_0000u32 as i32)
@@ -118,9 +118,6 @@ pub fn pow(x: f32, y: f32) -> f32 {
     as_float(((y * (as_int(x).wrapping_sub(ONE_AS_INT)) as f32) as i32).wrapping_add(ONE_AS_INT))
 }
 
-#[deprecated(
-    note = "benchmarking proved that newton step makes this substentially slower than std. removing the newton step substentially decreased accuracy"
-)]
 /// returns sqrt(x)
 ///
 /// max error: ~ 0.03925;
@@ -131,6 +128,9 @@ pub fn pow(x: f32, y: f32) -> f32 {
 /// # Panics
 ///
 /// panics if x < 0
+#[deprecated(
+    note = "benchmarking proved that newton step makes this substentially slower than std. removing the newton step substentially decreased accuracy"
+)]
 #[inline]
 pub fn sqrt(x: f32) -> f32 {
     debug_assert!(x >= 0.);

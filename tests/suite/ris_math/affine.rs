@@ -86,13 +86,13 @@ fn should_scale_along() {
 }
 
 #[test]
-fn should_reflect() {
+fn should_reflect_vector() {
     let p = Vec3(1.0, 2.0, 3.0);
 
-    let rx = affine::reflection(Vec3::RIGHT);
-    let ry = affine::reflection(Vec3::FORWARD);
-    let rz = affine::reflection(Vec3::UP);
-    let rp = affine::reflection(p.normalize());
+    let rx = affine::reflection_vector(Vec3::RIGHT);
+    let ry = affine::reflection_vector(Vec3::FORWARD);
+    let rz = affine::reflection_vector(Vec3::UP);
+    let rp = affine::reflection_vector(p.normalize());
 
     let p_ = rx * p;
     assert_vec3_feq!(p_, Vec3(-1.0, 2.0, 3.0));
@@ -102,6 +102,11 @@ fn should_reflect() {
     assert_vec3_feq!(p_, Vec3(1.0, 2.0, -3.0));
     let p_ = rp * p;
     assert_vec3_feq!(p_, Vec3(-1.0, -2.0, -3.0));
+}
+
+#[test]
+fn should_reflect_plane() {
+    todo!()
 }
 
 #[test]
@@ -246,7 +251,7 @@ fn should_transform_direction() {
 #[test]
 fn should_transform_normal() {
     let seed = Seed::new();
-    //let seed = Seed(39795540404728848096529779281595066110);
+    //let seed = Seed(44267088145161195115585628926367380726);
     println!("seed: {:?}", seed);
     let rng = Rc::new(RefCell::new(Rng::new(seed)));
 
@@ -270,6 +275,11 @@ fn should_transform_normal() {
         let n_ = affine::transform_normal(n, r.into());
         assert_vec3_feq!(n_, rotation.rotate(n));
         let n_ = affine::transform_normal(n, s.into());
-        assert_vec3_feq!(n_, s.inverse().unwrap() * n);
+        assert_vec3_feq!(n_, s.inverse() * n);
     });
+}
+
+#[test]
+fn should_transform_plane() {
+    todo!();
 }

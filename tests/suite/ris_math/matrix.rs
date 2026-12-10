@@ -284,9 +284,8 @@ fn should_calculate_the_inverse_of_2_by_2() {
     let a = Mat2(Vec2(3., 4.), Vec2(1., 2.));
     let b = Mat2(Vec2(2., 1.), Vec2(3., 5.));
     let c = Mat2(Vec2(3., 2.), Vec2(-1., 5.));
-    let d = Mat2(Vec2(2., 4.), Vec2(3., 5.));
 
-    let inva = a.inverse().unwrap();
+    let inva = a.inverse();
     assert_feq!(inva.0.0, 1.);
     assert_feq!(inva.1.0, -0.5);
     assert_feq!(inva.0.1, -2.);
@@ -294,7 +293,7 @@ fn should_calculate_the_inverse_of_2_by_2() {
     assert_is_identity(inva * a);
     assert_is_identity(a * inva);
 
-    let invb = b.inverse().unwrap();
+    let invb = b.inverse();
     assert_feq!(invb.0.0, 0.71428573);
     assert_feq!(invb.1.0, -0.42857143);
     assert_feq!(invb.0.1, -0.14285715);
@@ -302,16 +301,13 @@ fn should_calculate_the_inverse_of_2_by_2() {
     assert_is_identity(invb * b);
     assert_is_identity(b * invb);
 
-    let invc = c.inverse().unwrap();
+    let invc = c.inverse();
     assert_feq!(invc.0.0, 0.29411766);
     assert_feq!(invc.1.0, 0.05882353);
     assert_feq!(invc.0.1, -0.11764706);
     assert_feq!(invc.1.1, 0.1764706);
     assert_is_identity(invc * c);
     assert_is_identity(c * invc);
-
-    let invd = d.inverse();
-    assert!(invd.is_none());
 }
 
 #[test]
@@ -331,9 +327,8 @@ fn should_calculate_the_inverse_of_3_by_3() {
     let a = Mat3(Vec3(3., 2., -3.), Vec3(0., -5., 1.), Vec3(-1., 4., 3.));
     let b = Mat3(Vec3(2., 4., -5.), Vec3(-3., 2., 3.), Vec3(1., -1., -2.));
     let c = Mat3(Vec3(5., -1., 2.), Vec3(1., 0., -3.), Vec3(-2., 4., 3.));
-    let d = Mat3(Vec3(1., 2., 3.), Vec3(4., 5., 6.), Vec3(7., 8., 9.));
 
-    let inva = a.inverse().unwrap();
+    let inva = a.inverse();
     assert_feq!(inva.0.0, 0.4318182);
     assert_feq!(inva.1.0, 0.022727273);
     assert_feq!(inva.2.0, 0.11363637);
@@ -346,7 +341,7 @@ fn should_calculate_the_inverse_of_3_by_3() {
     assert_is_identity(inva * a);
     assert_is_identity(a * inva);
 
-    let invb = b.inverse().unwrap();
+    let invb = b.inverse();
     assert_feq!(invb.0.0, 0.05263158);
     assert_feq!(invb.1.0, 0.15789473);
     assert_feq!(invb.2.0, -0.05263158);
@@ -359,7 +354,7 @@ fn should_calculate_the_inverse_of_3_by_3() {
     assert_is_identity(invb * b);
     assert_is_identity(b * invb);
 
-    let invc = c.inverse().unwrap();
+    let invc = c.inverse();
     assert_feq!(invc.0.0, 0.18461539);
     assert_feq!(invc.1.0, 0.046153847);
     assert_feq!(invc.2.0, 0.06153846);
@@ -371,9 +366,6 @@ fn should_calculate_the_inverse_of_3_by_3() {
     assert_feq!(invc.2.2, 0.015384615);
     assert_is_identity(invc * c);
     assert_is_identity(c * invc);
-
-    let invd = d.inverse();
-    assert!(invd.is_none());
 }
 
 #[test]
@@ -415,14 +407,8 @@ fn should_calculate_the_inverse_of_4_by_4() {
         Vec4(-10., -5., -6., 3.),
         Vec4(3., 6., 8., -2.),
     );
-    let d = Mat4(
-        Vec4(1., 2., 3., 4.),
-        Vec4(5., 6., 7., 8.),
-        Vec4(9., 10., 11., 12.),
-        Vec4(13., 14., 15., 16.),
-    );
 
-    let inva = a.inverse().unwrap();
+    let inva = a.inverse();
     assert_feq!(inva.0.0, -0.27659574);
     assert_feq!(inva.1.0, 0.04255319);
     assert_feq!(inva.2.0, 0.14893617);
@@ -442,7 +428,7 @@ fn should_calculate_the_inverse_of_4_by_4() {
     assert_is_identity(inva * a);
     assert_is_identity(a * inva);
 
-    let invb = b.inverse().unwrap();
+    let invb = b.inverse();
     assert_feq!(invb.0.0, 0.23327896);
     assert_feq!(invb.1.0, -0.0228385);
     assert_feq!(invb.2.0, -0.027732464);
@@ -462,7 +448,7 @@ fn should_calculate_the_inverse_of_4_by_4() {
     assert_is_identity(invb * b);
     assert_is_identity(b * invb);
 
-    let invc = c.inverse().unwrap();
+    let invc = c.inverse();
     assert_feq!(invc.0.0, 0.013363029);
     assert_feq!(invc.1.0, -0.3608018);
     assert_feq!(invc.2.0, 0.25278395);
@@ -481,7 +467,4 @@ fn should_calculate_the_inverse_of_4_by_4() {
     assert_feq!(invc.3.3, -0.022271715);
     assert_is_identity(invc * c);
     assert_is_identity(c * invc);
-
-    let invd = d.inverse();
-    assert!(invd.is_none());
 }

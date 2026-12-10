@@ -2801,10 +2801,6 @@ impl std::cmp::PartialEq for Vec4 {
     }
 }
 
-impl std::cmp::Eq for Vec2 {}
-impl std::cmp::Eq for Vec3 {}
-impl std::cmp::Eq for Vec4 {}
-
 impl Bvec2 {
     #[inline]
     pub fn any(self) -> bool {

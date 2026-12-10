@@ -2,8 +2,6 @@ use crate::vector::Vec2;
 use crate::vector::Vec3;
 use crate::vector::Vec4;
 
-const MIN_NORM: f32 = 0.000_001f32;
-
 //==============================================================================
 // definition
 //==============================================================================
@@ -11,39 +9,39 @@ const MIN_NORM: f32 = 0.000_001f32;
 // the first number in the type is the number of columns, the second is the
 // number of rows. note that the vecs are columns, not rows!
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat2(pub Vec2, pub Vec2);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat2x3(pub Vec3, pub Vec3);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat2x4(pub Vec4, pub Vec4);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat3x2(pub Vec2, pub Vec2, pub Vec2);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat3(pub Vec3, pub Vec3, pub Vec3);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat3x4(pub Vec4, pub Vec4, pub Vec4);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat4x2(pub Vec2, pub Vec2, pub Vec2, pub Vec2);
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat4x3(pub Vec3, pub Vec3, pub Vec3, pub Vec3);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(C)]
 pub struct Mat4(pub Vec4, pub Vec4, pub Vec4, pub Vec4);
 
@@ -1140,24 +1138,21 @@ impl Mat2 {
         a * d - b * c
     }
 
-    /// returns a matrix that is the inverse of self
+    /// returns a matrix that is the inverse of self. may return NAN when
+    /// inverse does not exist
     #[inline]
-    pub fn inverse(self) -> Option<Self> {
-        let det = self.determinant();
-        if det < MIN_NORM {
-            return None; // matrix is not invertible
-        }
-
+    pub fn inverse(self) -> Self {
         let Mat2(Vec2(a, b), Vec2(c, d)) = self;
 
         // adjoint matrix
         let mut r = Mat2(Vec2(d, -b), Vec2(-c, a));
 
         // multiply by 1 / det
+        let det = self.determinant();
         r.0 /= det;
         r.1 /= det;
 
-        Some(r)
+        r
     }
 }
 
@@ -1250,9 +1245,10 @@ impl Mat3 {
         a * ma.determinant() - d * md.determinant() + g * mg.determinant()
     }
 
-    /// returns a matrix that is the inverse of self
+    /// returns a matrix that is the inverse of self. may return NAN when
+    /// inverse does not exist
     #[inline]
-    pub fn inverse(self) -> Option<Self> {
+    pub fn inverse(self) -> Self {
         let a = self.0;
         let b = self.1;
         let c = self.2;
@@ -1262,15 +1258,11 @@ impl Mat3 {
         let r2 = a.cross(b);
 
         let det = r2.dot(c);
-        if det.abs() < MIN_NORM {
-            return None;
-        }
-
-        Some(Self(
+        Self(
             Vec3(r0.0, r1.0, r2.0) / det,
             Vec3(r0.1, r1.1, r2.1) / det,
             Vec3(r0.2, r1.2, r2.2) / det,
-        ))
+        )
     }
 }
 
@@ -1388,9 +1380,10 @@ impl Mat4 {
         a * ma.determinant() - e * me.determinant() + i * mi.determinant() - m * mm.determinant()
     }
 
-    /// returns a matrix that is the inverse of self
+    /// returns a matrix that is the inverse of self. may return NAN when
+    /// inverse does not exist
     #[inline]
-    pub fn inverse(self) -> Option<Self> {
+    pub fn inverse(self) -> Self {
         let a = Vec3(self.0.0, self.1.0, self.2.0);
         let b = Vec3(self.0.1, self.1.1, self.2.1);
         let c = Vec3(self.0.2, self.1.2, self.2.2);
@@ -1407,10 +1400,6 @@ impl Mat4 {
         let v = c * w - d * z;
 
         let det = s.dot(v) + t.dot(u);
-        if det.abs() < MIN_NORM {
-            return None;
-        }
-
         let s = s / det;
         let t = t / det;
         let u = u / det;
@@ -1421,11 +1410,11 @@ impl Mat4 {
         let r2 = d.cross(u) + s * w;
         let r3 = u.cross(c) - s * z;
 
-        Some(Self(
+        Self(
             Vec4(r0.0, r0.1, r0.2, -b.dot(t)),
             Vec4(r1.0, r1.1, r1.2, a.dot(t)),
             Vec4(r2.0, r2.1, r2.2, -d.dot(s)),
             Vec4(r3.0, r3.1, r3.2, c.dot(s)),
-        ))
+        )
     }
 }

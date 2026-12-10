@@ -65,7 +65,9 @@ def run(src_path, dst_path, log_callback=None):
     # write header
     md = ""
     md += "# References\n"
+    md += "\n"
     md += f"generated on {date.today().isoformat()} (YYYY-MM-DD)\n"
+    md += "\n"
 
     # convert entries
     log(f"convert entries...")

@@ -1,5 +1,7 @@
 # References
-generated on 2026-12-08 (YYYY-MM-DD)
+
+generated on 2026-12-09 (YYYY-MM-DD)
+
 1. Michael Abrash. _Michael Abrash's Graphics Programming Black Book, Special Edition_. Coriolis Group Books, 1997
 2. Tomas Akine-Möller et al. _Real-Time Rendering_. 4th ed. CRC Press, 2018
 3. Mara Bos. _Rust Atomics and Locks - Low-Level Concurrency in Practice_. 1st ed. O'Reilly, 2022

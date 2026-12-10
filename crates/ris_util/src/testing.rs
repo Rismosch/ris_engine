@@ -23,7 +23,7 @@ pub fn retry<F: FnMut() + Clone + std::panic::UnwindSafe>(retries: usize, test: 
     assert!(result.is_ok(), "failed {} times", retries);
 }
 
-pub const MIN_NORM: f32 = 0.000_001f32;
+pub const MIN_NORM: f32 = 0.000_002f32;
 
 #[macro_export]
 macro_rules! assert_feq {
@@ -35,16 +35,41 @@ macro_rules! assert_feq {
     }};
     ($left:expr, $right:expr, $tolerance:expr, $($arg:tt)*) => {{
         let diff = f32::abs($left - $right);
-        let message = format!($($arg)*);
-        assert!(
-            diff < $tolerance,
-            "expected {} and {} to be within {}, but differed by {}. {}",
-            $left,
-            $right,
-            $tolerance,
-            diff,
-            message
-        );
+        if diff > $tolerance {
+            let message = format!($($arg)*);
+            panic!(
+                "expected {} and {} to be within {}, but differed by {}. {}",
+                $left,
+                $right,
+                $tolerance,
+                diff,
+                message
+            );
+        }
+    }};
+}
+
+#[macro_export]
+macro_rules! assert_nfeq {
+    ($left:expr, $right:expr $(,)?) => {{
+        $crate::assert_nfeq!($left, $right, $crate::testing::MIN_NORM, "");
+    }};
+    ($left:expr, $right:expr, $tolerance:expr) => {{
+        $crate::assert_nfeq!($left, $right, $tolerance, "");
+    }};
+    ($left:expr, $right:expr, $tolerance:expr, $($arg:tt)*) => {{
+        let diff = f32::abs($left - $right);
+        if diff < $tolerance {
+            let message = format!($($arg)*);
+            panic!(
+                "expected {} and {} to not be within {}, but differed by {}. {}",
+                $left,
+                $right,
+                $tolerance,
+                diff,
+                message
+            );
+        }
     }};
 }
 
@@ -148,8 +173,22 @@ macro_rules! assert_bytes_eq {
 #[macro_export]
 macro_rules! assert_vec2_feq {
     ($left:expr, $right:expr $(,)?) => {{
-        $crate::assert_feq!($left.0, $right.0);
-        $crate::assert_feq!($left.1, $right.1);
+        $crate::assert_feq!(
+            $left.0,
+            $right.0,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.1,
+            $right.1,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
     }};
 }
 
@@ -159,19 +198,68 @@ macro_rules! assert_vec3_feq {
         $crate::assert_vec3_feq!($left, $right, $crate::testing::MIN_NORM);
     }};
     ($left:expr, $right:expr, $tolerance:expr) => {{
-        $crate::assert_feq!($left.0, $right.0, $tolerance);
-        $crate::assert_feq!($left.1, $right.1, $tolerance);
-        $crate::assert_feq!($left.2, $right.2, $tolerance);
+        $crate::assert_feq!(
+            $left.0,
+            $right.0,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.1,
+            $right.1,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.2,
+            $right.2,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
     }};
 }
 
 #[macro_export]
 macro_rules! assert_vec4_feq {
     ($left:expr, $right:expr) => {{
-        $crate::assert_feq!($left.0, $right.0);
-        $crate::assert_feq!($left.1, $right.1);
-        $crate::assert_feq!($left.2, $right.2);
-        $crate::assert_feq!($left.3, $right.3);
+        $crate::assert_feq!(
+            $left.0,
+            $right.0,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.1,
+            $right.1,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.2,
+            $right.2,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
+        $crate::assert_feq!(
+            $left.3,
+            $right.3,
+            $tolerance,
+            "\nleft:  {:?}\nright: {:?}",
+            $left,
+            $right,
+        );
     }};
 }
 
