@@ -25,8 +25,8 @@ const LOG_MODE: LogMode = LogMode::Seq;
 const LOG_LEVEL: LogLevel = LogLevel::Trace;
 
 #[allow(clippy::large_enum_variant)]
-// justification: this enum isn't hot by any means. it's created once, copied once? initializing
-// the entire vulkan backend is more expensive
+// justification: this enum isn't hot by any means. it's created once, copied
+// once? initializing the entire vulkan backend is more expensive than this
 #[derive(Debug, Clone)]
 enum EntryPoint {
     #[cfg(feature = "cli_enabled")]
@@ -58,12 +58,13 @@ pub fn run(package_info: PackageInfo) -> RisResult<()> {
 fn get_entry_point(package_info: PackageInfo) -> RisResult<EntryPoint> {
     let args = std::env::args().collect::<Vec<_>>();
 
-    let is_cli_command = matches!(args.get(1).map(|x| x.as_str()), Some(CLI),);
+    let is_cli_command = matches!(args.get(1).map(|x| x.as_str()), Some(CLI));
     if is_cli_command {
-        #[cfg(feature = "cli_enabled")]
-        return Ok(EntryPoint::Cli(args));
-        #[cfg(not(feature = "cli_enabled"))]
-        return ris_error::new!("cli is not available");
+        if cfg!(feature = "cli_enabled") {
+            return Ok(EntryPoint::Cli(args));
+        } else {
+            return ris_error::new!("cli is not available");
+        }
     }
 
     let args_info = ArgsInfo::parse(args)?;
@@ -138,7 +139,7 @@ fn run_engine(app_info: AppInfo) -> RisResult<()> {
                 eprintln!();
             }
         }
-    }
+    } // END loop
 }
 
 //==============================================================================

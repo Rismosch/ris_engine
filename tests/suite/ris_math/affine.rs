@@ -3,10 +3,13 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use ris_math::affine;
+use ris_math::geometry::Plane;
+use ris_math::quaternion::Quat;
 use ris_math::vector::Vec3;
 use ris_math::vector::Vec4;
 use ris_rng::rng::Rng;
 use ris_rng::rng::Seed;
+use ris_util::assert_feq;
 use ris_util::assert_quat_feq;
 use ris_util::assert_vec3_feq;
 use ris_util::testing;
@@ -106,7 +109,21 @@ fn should_reflect_vector() {
 
 #[test]
 fn should_reflect_plane() {
-    todo!()
+    let p = Vec3::ZERO;
+
+    let f = affine::reflection_plane(Plane::new(Vec3::ONE.normalize(), f32::sqrt(3.0) * -0.5));
+    let x = affine::reflection_plane(Plane::new(Vec3::RIGHT, -1.0));
+    let y = affine::reflection_plane(Plane::new(Vec3::FORWARD, -2.0));
+    let z = affine::reflection_plane(Plane::new(Vec3::UP, -3.0));
+
+    let q = affine::transform_pos(p, f);
+    assert_vec3_feq!(q, Vec3::ONE);
+    let q = affine::transform_pos(p, x);
+    assert_vec3_feq!(q, Vec3(2.0, 0.0, 0.0));
+    let q = affine::transform_pos(p, y);
+    assert_vec3_feq!(q, Vec3(0.0, 4.0, 0.0));
+    let q = affine::transform_pos(p, z);
+    assert_vec3_feq!(q, Vec3(0.0, 0.0, 6.0));
 }
 
 #[test]
@@ -186,7 +203,7 @@ fn should_convert_trs() {
             // any scale coordinate being 0 leads to a division by 0
             // internally. this is a special edgecase which was not
             // handled for simplicity reasons
-            let has_zero_scale = s.equal(Vec3::init(0.0)).any();
+            let has_zero_scale = s.equal(Vec3::new(0.0)).any();
             if has_zero_scale {
                 assert!(q_.is_nan().all());
             } else {
@@ -213,11 +230,11 @@ fn should_transform_point() {
         let r = affine::rotation(rotation);
         let s = affine::scale(scale);
 
-        let p_ = affine::transform_point(p, t);
+        let p_ = affine::transform_pos(p, t);
         assert_vec3_feq!(p_, p + translation);
-        let p_ = affine::transform_point(p, r.into());
+        let p_ = affine::transform_pos(p, r.into());
         assert_vec3_feq!(p_, rotation.rotate(p));
-        let p_ = affine::transform_point(p, s.into());
+        let p_ = affine::transform_pos(p, s.into());
         assert_vec3_feq!(p_, scale * p);
     });
 }
@@ -239,11 +256,11 @@ fn should_transform_direction() {
         let r = affine::rotation(rotation);
         let s = affine::scale(scale);
 
-        let d_ = affine::transform_direction(d, t);
+        let d_ = affine::transform_dir(d, t);
         assert_vec3_feq!(d_, d);
-        let d_ = affine::transform_direction(d, r.into());
+        let d_ = affine::transform_dir(d, r.into());
         assert_vec3_feq!(d_, rotation.rotate(d));
-        let d_ = affine::transform_direction(d, s.into());
+        let d_ = affine::transform_dir(d, s.into());
         assert_vec3_feq!(d_, scale * d);
     });
 }
@@ -281,5 +298,15 @@ fn should_transform_normal() {
 
 #[test]
 fn should_transform_plane() {
-    todo!();
+    let f = Plane::new(Vec3::RIGHT, -1.0);
+
+    let trs = affine::trs(
+        Vec3::RIGHT * -f32::sqrt(8.0),
+        Quat::from_angle_axis(FRAC_PI_4, Vec3::FORWARD),
+        Vec3::new(2.0),
+    );
+
+    let f_ = affine::transform_plane(f, trs).normalize();
+    assert_vec3_feq!(f_.n, Vec3(f32::sqrt(0.5), 0.0, -f32::sqrt(0.5)));
+    assert_feq!(f_.d, 0.0);
 }

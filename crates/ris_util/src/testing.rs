@@ -271,7 +271,7 @@ macro_rules! assert_quat_feq {
     ($left:expr, $right:expr, $tolerance:expr) => {{
         let left = ris_math::vector::Vec4::from($left);
         let right = ris_math::vector::Vec4::from($right);
-        let min_norm = ris_math::vector::Vec4::init($tolerance);
+        let min_norm = ris_math::vector::Vec4::new($tolerance);
 
         // a quaternion with negated components represents the same rotation.
         // check the diff twice: once normal and once with negated components.

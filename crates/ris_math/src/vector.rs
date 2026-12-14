@@ -31,18 +31,18 @@ pub struct Bvec4(pub bool, pub bool, pub bool, pub bool);
 
 impl Vec2 {
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(value, value)
     }
 
-    pub const ZERO: Self = Self::init(0.);
-    pub const ONE: Self = Self::init(1.);
+    pub const ZERO: Self = Self::new(0.);
+    pub const ONE: Self = Self::new(1.);
 }
 
 impl From<f32> for Vec2 {
     #[inline]
     fn from(value: f32) -> Self {
-        Self::init(value)
+        Self::new(value)
     }
 }
 
@@ -62,12 +62,12 @@ impl From<Vec2> for [f32; 2] {
 
 impl Vec3 {
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(value, value, value)
     }
 
-    pub const ZERO: Self = Self::init(0.);
-    pub const ONE: Self = Self::init(1.);
+    pub const ZERO: Self = Self::new(0.);
+    pub const ONE: Self = Self::new(1.);
     pub const RIGHT: Self = Self(1., 0., 0.);
     pub const LEFT: Self = Self(-1., 0., 0.);
     pub const FORWARD: Self = Self(0., 1., 0.);
@@ -79,7 +79,7 @@ impl Vec3 {
 impl From<f32> for Vec3 {
     #[inline]
     fn from(value: f32) -> Self {
-        Self::init(value)
+        Self::new(value)
     }
 }
 
@@ -106,18 +106,18 @@ impl From<Vec4> for Vec3 {
 
 impl Vec4 {
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(value, value, value, value)
     }
 
-    pub const ZERO: Self = Self::init(0.);
-    pub const ONE: Self = Self::init(1.);
+    pub const ZERO: Self = Self::new(0.);
+    pub const ONE: Self = Self::new(1.);
 }
 
 impl From<f32> for Vec4 {
     #[inline]
     fn from(value: f32) -> Self {
-        Self::init(value)
+        Self::new(value)
     }
 }
 
@@ -144,21 +144,21 @@ impl From<Vec4> for [f32; 4] {
 
 impl Bvec2 {
     #[inline]
-    pub fn init(value: bool) -> Self {
+    pub fn new(value: bool) -> Self {
         Self(value, value)
     }
 }
 
 impl Bvec3 {
     #[inline]
-    pub fn init(value: bool) -> Self {
+    pub fn new(value: bool) -> Self {
         Self(value, value, value)
     }
 }
 
 impl Bvec4 {
     #[inline]
-    pub fn init(value: bool) -> Self {
+    pub fn new(value: bool) -> Self {
         Self(value, value, value, value)
     }
 }
@@ -2454,7 +2454,7 @@ impl Vec2 {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
         if k < 0. {
-            Self::init(0.)
+            Self::new(0.)
         } else {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }
@@ -2526,7 +2526,7 @@ impl Vec3 {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
         if k < 0. {
-            Self::init(0.)
+            Self::new(0.)
         } else {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }
@@ -2589,7 +2589,7 @@ impl Vec4 {
         let i = self;
         let k = 1. - eta * eta * (1. - n.dot(i) * n.dot(i));
         if k < 0. {
-            Self::init(0.)
+            Self::new(0.)
         } else {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }

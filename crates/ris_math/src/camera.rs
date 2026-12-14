@@ -62,7 +62,7 @@ impl Camera {
         let f = self.far;
         let e = 1.0 / f32::tan(self.fovy * 0.5);
 
-        let mut mat = Mat4::init(0.0);
+        let mut mat = Mat4::new(0.0);
         mat.0.0 = e / self.aspect_ratio;
         mat.1.1 = e;
         mat.2.2 = -n / (f - n);

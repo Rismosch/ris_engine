@@ -14,7 +14,7 @@ use crate::vector::Vec3;
 pub fn translation(t: Vec3) -> Mat4 {
     let Vec3(x, y, z) = t;
 
-    let mut m = Mat4::init(1.0);
+    let mut m = Mat4::new(1.0);
     m.3.0 = x;
     m.3.1 = y;
     m.3.2 = z;
@@ -55,7 +55,7 @@ pub fn rotation(r: Quat) -> Mat3 {
     let wy = w * y2;
     let wz = w * z2;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
 
     m.0.0 = 1. - (yy + zz);
     m.1.0 = xy - wz;
@@ -135,7 +135,7 @@ pub fn look_at(direction: Vec3, up: Vec3) -> Mat3 {
 pub fn scale(s: Vec3) -> Mat3 {
     let Vec3(x, y, z) = s;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
     m.0.0 = x;
     m.1.1 = y;
     m.2.2 = z;
@@ -167,7 +167,7 @@ pub fn scale_along(s: f32, a: Vec3) -> Mat3 {
     let axaz = x * az;
     let ayaz = y * az;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
     m.0.0 = x * ax + 1.0;
     m.0.1 = axay;
     m.0.2 = axaz;
@@ -198,7 +198,7 @@ pub fn reflection_vector(a: Vec3) -> Mat3 {
     let axaz = x * az;
     let ayaz = y * az;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
     m.0.0 = x * ax + 1.0;
     m.0.1 = axay;
     m.0.2 = axaz;
@@ -225,7 +225,7 @@ pub fn involution(a: Vec3) -> Mat3 {
     let axaz = x * az;
     let ayaz = y * az;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
     m.0.0 = x * ax - 1.0;
     m.0.1 = axay;
     m.0.2 = axaz;
@@ -243,7 +243,10 @@ pub fn involution(a: Vec3) -> Mat3 {
 /// f, which is assumed to have unit length
 #[inline]
 pub fn reflection_plane(f: Plane) -> Mat4 {
-    let Plane { n: Vec3(fx, fy, fz), d: fw } = f;
+    let Plane {
+        n: Vec3(fx, fy, fz),
+        d: fw,
+    } = f.normalize();
 
     let x = fx * -2.0;
     let y = fy * -2.0;
@@ -252,19 +255,19 @@ pub fn reflection_plane(f: Plane) -> Mat4 {
     let nxnz = x * fz;
     let nynz = y * fz;
 
-    let mut m = Mat4::init(1.0);
+    let mut m = Mat4::new(1.0);
     m.0.0 = x * fx + 1.0;
     m.0.1 = nxny;
     m.0.2 = nxnz;
-    m.0.3 = x * fw;
     m.1.0 = nxny;
     m.1.1 = y * fy + 1.0;
     m.1.2 = nynz;
-    m.1.3 = y * fw;
     m.2.0 = nxnz;
     m.2.1 = nynz;
     m.2.2 = z * fz + 1.0;
-    m.2.3 = z * fw;
+    m.3.0 = x * fw;
+    m.3.1 = y * fw;
+    m.3.2 = z * fw;
 
     m
 }
@@ -286,7 +289,7 @@ pub fn skew(t: f32, a: Vec3, b: Vec3) -> Mat3 {
     let y = ay * t;
     let z = az * t;
 
-    let mut m = Mat3::init(1.0);
+    let mut m = Mat3::new(1.0);
     m.0.0 = x * bx + 1.0;
     m.0.1 = y * bx;
     m.0.2 = z * bx;
@@ -391,13 +394,14 @@ pub fn decompose_trs(m: Mat4) -> DecomposedTrs {
 
 /// transforms a point p by matrix m
 #[inline]
-pub fn transform_point(p: Vec3, m: Mat4) -> Vec3 {
-    (m * p.point()).into()
+pub fn transform_pos(p: Vec3, m: Mat4) -> Vec3 {
+    let q = m * p.point();
+    Vec3::from(q) / q.w()
 }
 
 /// transforms a direction d by matrix m
 #[inline]
-pub fn transform_direction(d: Vec3, m: Mat4) -> Vec3 {
+pub fn transform_dir(d: Vec3, m: Mat4) -> Vec3 {
     (m * d.direction()).into()
 }
 
@@ -412,7 +416,10 @@ pub fn transform_normal(n: Vec3, m: Mat4) -> Vec3 {
 /// transforms a plane f by matrix m
 #[inline]
 pub fn transform_plane(f: Plane, m: Mat4) -> Plane {
-    let Plane { n: Vec3(fx, fy, fz), d: fw } = f;
+    let Plane {
+        n: Vec3(fx, fy, fz),
+        d: fw,
+    } = f;
     let h = m.inverse().transpose();
 
     let x = fx * h.0.0 + fy * h.1.0 + fz * h.2.0;

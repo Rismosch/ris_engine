@@ -71,19 +71,19 @@ impl Default for Mat4 {
 }
 
 impl Mat2 {
-    pub const IDENTITY: Self = Self::init(1.0);
+    pub const IDENTITY: Self = Self::new(1.0);
 
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(Vec2(value, 0.0), Vec2(0.0, value))
     }
 }
 
 impl Mat3 {
-    pub const IDENTITY: Self = Self::init(1.0);
+    pub const IDENTITY: Self = Self::new(1.0);
 
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(
             Vec3(value, 0.0, 0.0),
             Vec3(0.0, value, 0.0),
@@ -93,10 +93,10 @@ impl Mat3 {
 }
 
 impl Mat4 {
-    pub const IDENTITY: Self = Self::init(1.0);
+    pub const IDENTITY: Self = Self::new(1.0);
 
     #[inline]
-    pub const fn init(value: f32) -> Self {
+    pub const fn new(value: f32) -> Self {
         Self(
             Vec4(value, 0.0, 0.0, 0.0),
             Vec4(0.0, value, 0.0, 0.0),
@@ -109,7 +109,7 @@ impl Mat4 {
 impl From<Mat2> for Mat3 {
     #[inline]
     fn from(value: Mat2) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;
@@ -124,7 +124,7 @@ impl From<Mat2> for Mat3 {
 impl From<Mat3> for Mat2 {
     #[inline]
     fn from(value: Mat3) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;
@@ -139,7 +139,7 @@ impl From<Mat3> for Mat2 {
 impl From<Mat2> for Mat4 {
     #[inline]
     fn from(value: Mat2) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;
@@ -154,7 +154,7 @@ impl From<Mat2> for Mat4 {
 impl From<Mat4> for Mat2 {
     #[inline]
     fn from(value: Mat4) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;
@@ -169,7 +169,7 @@ impl From<Mat4> for Mat2 {
 impl From<Mat3> for Mat4 {
     #[inline]
     fn from(value: Mat3) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;
@@ -190,7 +190,7 @@ impl From<Mat3> for Mat4 {
 impl From<Mat4> for Mat3 {
     #[inline]
     fn from(value: Mat4) -> Self {
-        let mut r = Self::init(1.0);
+        let mut r = Self::new(1.0);
 
         r.0.0 = value.0.0;
         r.1.0 = value.1.0;

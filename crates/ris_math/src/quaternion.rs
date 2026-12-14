@@ -20,13 +20,13 @@ impl Quat {
     pub const IDENTITY: Self = Self(0., 0., 0., 1.);
 
     #[inline]
-    pub fn angle_axis(angle: f32, axis: Vec3) -> Self {
-        let n = axis.normalize();
-        let t = angle * 0.5;
-        let re = f32::cos(t);
-        let im = f32::sin(t);
+    pub fn from_angle_axis(angle: f32, axis: Vec3) -> Self {
+        (angle, axis).into()
+    }
 
-        Self(n.0 * im, n.1 * im, n.2 * im, re)
+    #[inline]
+    pub fn angle_axis(self) -> AngleAxis {
+        self.into()
     }
 
     #[inline]
@@ -76,7 +76,13 @@ impl From<AngleAxis> for Quat {
     fn from(value: AngleAxis) -> Self {
         let angle = value.0;
         let axis = value.1;
-        Self::angle_axis(angle, axis)
+
+        let n = axis.normalize();
+        let t = angle * 0.5;
+        let re = f32::cos(t);
+        let im = f32::sin(t);
+
+        Self(n.0 * im, n.1 * im, n.2 * im, re)
     }
 }
 

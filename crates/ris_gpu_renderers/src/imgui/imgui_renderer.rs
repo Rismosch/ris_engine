@@ -698,7 +698,7 @@ impl ImguiRenderer {
 
             device.cmd_set_viewport(command_buffer, 0, &viewports);
 
-            let mut projection = Mat4::init(1.0);
+            let mut projection = Mat4::new(1.0);
             let rml = draw_data.display_size[0];
             let rpl = draw_data.display_size[0];
             let tmb = -draw_data.display_size[1];

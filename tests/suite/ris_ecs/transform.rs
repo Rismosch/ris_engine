@@ -59,7 +59,7 @@ fn should_get_and_set_position() {
     let mut ecs = Ecs::new(5);
     let o = Object(0);
 
-    let expected1 = Vec3::init(0.0);
+    let expected1 = Vec3::new(0.0);
     let expected2 = Vec3(42.0, 13.0, -12.34);
     let actual1 = ecs.position(o);
     *ecs.position_mut(o) = expected2;
@@ -89,8 +89,8 @@ fn should_get_and_set_scale() {
     let mut ecs = Ecs::new(5);
     let o = Object(0);
 
-    let expected1 = Vec3::init(1.0);
-    let expected2 = Vec3::init(9.0);
+    let expected1 = Vec3::new(1.0);
+    let expected2 = Vec3::new(9.0);
     let actual1 = ecs.scale(o);
     *ecs.scale_mut(o) = expected2;
     let actual2 = ecs.scale(o);

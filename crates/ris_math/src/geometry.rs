@@ -19,18 +19,18 @@ pub struct Line {
 /// represents a ray that starts at o and points in direction d
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(C)]
-pub struct Ray{
+pub struct Ray {
     /// origin
     pub o: Vec3,
     /// direction
     pub d: Vec3,
 }
 
-/// represents a plane given by normal n and distance from origin d. note that 
+/// represents a plane given by normal n and distance from origin d. note that
 /// with positive d, n is pointing towards the origin
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(C)]
-pub struct Plane{
+pub struct Plane {
     /// normal
     pub n: Vec3,
     /// distance to origin
@@ -59,26 +59,29 @@ impl From<Line> for Ray {
 impl Line {
     #[inline]
     pub fn new(p: Vec3, q: Vec3) -> Self {
-        Self {p, q}
+        Self { p, q }
     }
 }
 
 impl Ray {
     #[inline]
     pub fn new(o: Vec3, d: Vec3) -> Self {
-        Self {o, d}
+        Self { o, d }
     }
 }
 
 impl Plane {
     #[inline]
     pub fn new(n: Vec3, d: f32) -> Self {
-        Plane{n , d}
+        Plane { n, d }
     }
 
     #[inline]
-    pub fn from_point(n: Vec3, p: Vec3) -> Self {
-        let f = Plane {n: n.normalize(), d: 0.0};
+    pub fn from_normal(p: Vec3, n: Vec3) -> Self {
+        let f = Plane {
+            n: n.normalize(),
+            d: 0.0,
+        };
         let m = crate::affine::translation(p);
         crate::affine::transform_plane(f, m)
     }
@@ -86,7 +89,7 @@ impl Plane {
     #[inline]
     pub fn from_uv(p: Vec3, u: Vec3, v: Vec3) -> Self {
         let n = u.cross(v).normalize();
-        Self::from_point(n, p)
+        Self::from_normal(p, n)
     }
 }
 
@@ -153,6 +156,7 @@ impl Distance<Vec3> for Plane {
 // functions
 //==============================================================================
 impl Ray {
+    /// returns the normalized ray
     #[inline]
     pub fn normalize(mut self) -> Self {
         self.d = self.d.normalize();
@@ -161,6 +165,7 @@ impl Ray {
 }
 
 impl Plane {
+    /// returns the normalized plane
     #[inline]
     pub fn normalize(self) -> Self {
         let mut f = self;
@@ -172,16 +177,24 @@ impl Plane {
         f
     }
 
+    /// returns dot product between the plane and a direction v
     #[inline]
     pub fn dot_dir(self, v: Vec3) -> f32 {
-        let Plane { n: Vec3(fx, fy, fz), d: _ } = self;
+        let Plane {
+            n: Vec3(fx, fy, fz),
+            d: _,
+        } = self;
         let Vec3(vx, vy, vz) = v;
         fx * vx + fy * vy + fz * vz
     }
 
+    /// returns dot product between the plane and a position p
     #[inline]
     pub fn dot_pos(self, p: Vec3) -> f32 {
-        let Plane { n: Vec3(fx, fy, fz), d: fw } = self;
+        let Plane {
+            n: Vec3(fx, fy, fz),
+            d: fw,
+        } = self;
         let Vec3(px, py, pz) = p;
         fx * px + fy * py + fz * pz + fw
     }
@@ -190,13 +203,15 @@ impl Plane {
 //==============================================================================
 // plane intersection
 //==============================================================================
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Intersects {
+pub enum Face {
     Front,
     Back,
 }
 
 impl Plane {
+    /// returns the intersection point between a plane and a line
     #[inline]
     pub fn intersect_line(self, rhs: Line) -> Option<Vec3> {
         let f = self;
@@ -211,13 +226,14 @@ impl Plane {
         }
     }
 
+    /// returns the intersection point and face between a plane and a ray
     #[inline]
-    pub fn intersect_ray(self, r: Ray) -> Option<(Vec3, Intersects)> {
+    pub fn intersect_ray(self, r: Ray) -> Option<(Vec3, Face)> {
         let f = self;
         let Ray { o: p, d: v } = r;
 
         let Some(q) = f.intersect_line(r.into()) else {
-            return None
+            return None;
         };
 
         if f.dot_pos(p) > 0.0 {
@@ -227,13 +243,13 @@ impl Plane {
                 None
             } else {
                 // ray points against plane normal
-                Some((q, Intersects::Front))
+                Some((q, Face::Front))
             }
         } else {
             // ray is in behind plane
             if f.dot_dir(v) > 0.0 {
                 // ray points towards plane normal
-                Some((q, Intersects::Back))
+                Some((q, Face::Back))
             } else {
                 // ray points against plane normal
                 None
@@ -241,6 +257,7 @@ impl Plane {
         }
     }
 
+    /// returns the intersection point between three planes
     #[inline]
     pub fn intersect_three_planes(f1: Plane, f2: Plane, f3: Plane) -> Option<Vec3> {
         let Plane { n: n1, d: f1w } = f1;
@@ -257,6 +274,7 @@ impl Plane {
         }
     }
 
+    /// returns the intersection line between two planes
     #[inline]
     pub fn intersect_two_planes(f1: Plane, f2: Plane) -> Option<Line> {
         let Plane { n: n1, d: f1w } = f1;

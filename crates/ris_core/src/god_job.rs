@@ -187,5 +187,5 @@ pub fn run(mut god_object: GodObject) -> RisResult<WantsTo> {
         //god_object.gpu_frame.wait_idle()?;
 
         return Ok(wants_to);
-    }
+    } // END loop
 }
