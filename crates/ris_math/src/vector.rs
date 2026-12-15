@@ -2459,6 +2459,21 @@ impl Vec2 {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }
     }
+
+    // returns the projecttion of self onto rhs
+    #[inline]
+    pub fn project(self, rhs: Self) -> Self {
+        let a = self;
+        let b = rhs;
+
+        b * (a.dot(b) / b.dot(b))
+    }
+
+    // returns the orthogonal vector from rhs to self
+    #[inline]
+    pub fn reject(self, rhs: Self) -> Self {
+        self - self.project(rhs)
+    }
 }
 
 impl Vec3 {
@@ -2531,6 +2546,21 @@ impl Vec3 {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }
     }
+
+    // returns the projecttion of self onto rhs
+    #[inline]
+    pub fn project(self, rhs: Self) -> Self {
+        let a = self;
+        let b = rhs;
+
+        b * (a.dot(b) / b.dot(b))
+    }
+
+    // returns the orthogonal vector from rhs to self
+    #[inline]
+    pub fn reject(self, rhs: Self) -> Self {
+        self - self.project(rhs)
+    }
 }
 
 impl Vec4 {
@@ -2593,6 +2623,21 @@ impl Vec4 {
         } else {
             eta * i - (eta * n.dot(i) + f32::sqrt(k)) * n
         }
+    }
+
+    // returns the projecttion of self onto rhs
+    #[inline]
+    pub fn project(self, rhs: Self) -> Self {
+        let a = self;
+        let b = rhs;
+
+        b * (a.dot(b) / b.dot(b))
+    }
+
+    // returns the orthogonal vector from rhs to self
+    #[inline]
+    pub fn reject(self, rhs: Self) -> Self {
+        self - self.project(rhs)
     }
 }
 

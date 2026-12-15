@@ -173,21 +173,28 @@ macro_rules! assert_bytes_eq {
 #[macro_export]
 macro_rules! assert_vec2_feq {
     ($left:expr, $right:expr $(,)?) => {{
+        $crate::assert_vec2_feq!($left, $right, $crate::testing::MIN_NORM);
+    }};
+    ($left:expr, $right:expr, $tolerance:expr) => {{
+        let lhs: ris_math::vector::Vec2 = $left;
+        let rhs: ris_math::vector::Vec2 = $right;
+        let tolerance = $tolerance;
+
         $crate::assert_feq!(
-            $left.0,
-            $right.0,
-            $tolerance,
+            lhs.0,
+            rhs.0,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.1,
-            $right.1,
-            $tolerance,
+            lhs.1,
+            rhs.1,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
     }};
 }
@@ -198,67 +205,78 @@ macro_rules! assert_vec3_feq {
         $crate::assert_vec3_feq!($left, $right, $crate::testing::MIN_NORM);
     }};
     ($left:expr, $right:expr, $tolerance:expr) => {{
+        let lhs: ris_math::vector::Vec3 = $left;
+        let rhs: ris_math::vector::Vec3 = $right;
+        let tolerance = $tolerance;
+
         $crate::assert_feq!(
-            $left.0,
-            $right.0,
-            $tolerance,
+            lhs.0,
+            rhs.0,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.1,
-            $right.1,
-            $tolerance,
+            lhs.1,
+            rhs.1,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.2,
-            $right.2,
-            $tolerance,
+            lhs.2,
+            rhs.2,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
     }};
 }
 
 #[macro_export]
 macro_rules! assert_vec4_feq {
-    ($left:expr, $right:expr) => {{
+    ($left:expr, $right:expr $(,)?) => {{
+        $crate::assert_vec4_feq!($left, $right, $crate::testing::MIN_NORM);
+    }};
+    ($left:expr, $right:expr, $tolerance:expr) => {{
+        let lhs: ris_math::vector::Vec4 = $left;
+        let rhs: ris_math::vector::Vec4 = $right;
+        let tolerance = $tolerance;
+
         $crate::assert_feq!(
-            $left.0,
-            $right.0,
-            $tolerance,
+            lhs.0,
+            rhs.0,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.1,
-            $right.1,
-            $tolerance,
+            lhs.1,
+            rhs.1,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.2,
-            $right.2,
-            $tolerance,
+            lhs.2,
+            rhs.2,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
         $crate::assert_feq!(
-            $left.3,
-            $right.3,
-            $tolerance,
+            lhs.3,
+            rhs.3,
+            tolerance,
             "\nleft:  {:?}\nright: {:?}",
-            $left,
-            $right,
+            lhs,
+            rhs,
         );
     }};
 }

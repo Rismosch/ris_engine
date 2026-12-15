@@ -2,14 +2,12 @@ use ash::vk;
 
 use std::io::SeekFrom;
 use std::mem::MaybeUninit;
-use std::path::PathBuf;
 
 use ris_error::prelude::*;
 use ris_io::FatPtr;
 use ris_math::vector::Vec2;
 use ris_math::vector::Vec3;
 
-use crate::asset_id::AssetId;
 use crate::asset_id::BinAssetId;
 use crate::asset_id::RawAssetId;
 use crate::assets::ris_asset::RisAsset;

@@ -1,24 +1,15 @@
-use std::cell::RefCell;
-use std::f32::consts::FRAC_PI_2;
-use std::rc::Rc;
-
-use ris_math::affine;
 use ris_math::color::MIN_NORM;
 use ris_math::geometry::Distance;
 use ris_math::geometry::Face;
 use ris_math::geometry::Line;
 use ris_math::geometry::Plane;
 use ris_math::geometry::Ray;
-use ris_math::matrix::Mat4;
-use ris_math::quaternion::Quat;
 use ris_math::vector::Vec3;
 use ris_rng::rng::Rng;
 use ris_rng::rng::Seed;
 use ris_util::assert_feq;
 use ris_util::assert_nfeq;
 use ris_util::assert_vec3_feq;
-use ris_util::testing;
-use ris_util::testing::miri_choose;
 
 #[test]
 fn should_convert_between_ray_to_line() {

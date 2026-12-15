@@ -223,7 +223,7 @@ impl<T> AssetId<T> {
     pub unsafe fn from_raw(raw: impl AsRef<RawAssetId>) -> Self {
         Self {
             raw: raw.as_ref().clone(),
-            boo: PhantomData::default(),
+            boo: PhantomData,
         }
     }
 

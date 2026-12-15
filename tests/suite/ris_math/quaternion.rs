@@ -28,8 +28,8 @@ fn should_convert_angleaxis_to_quaternion_at_angle_0() {
     let angle = 0.0;
     let axis = rng.next_dir_3();
 
-    let quaternion = Quat::from((angle, axis));
-    let (angle_copy, axis_copy) = quaternion.into();
+    let quaternion = Quat::from_angle_axis(angle, axis);
+    let (angle_copy, axis_copy) = quaternion.angle_axis();
 
     assert_feq!(angle, angle_copy);
     assert_feq!(axis_copy.x(), 1.);
@@ -43,8 +43,8 @@ fn should_convert_angleaxis_to_quaternion_at_angle_2pi() {
     let angle = 2.0 * PI;
     let axis = rng.next_dir_3();
 
-    let quaternion = Quat::from((angle, axis));
-    let (angle_copy, axis_copy) = quaternion.into();
+    let quaternion = Quat::from_angle_axis(angle, axis);
+    let (angle_copy, axis_copy) = quaternion.angle_axis();
 
     assert_feq!(angle, angle_copy);
     assert_feq!(axis_copy.x(), 1.);
